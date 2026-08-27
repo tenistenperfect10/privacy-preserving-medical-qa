@@ -24,8 +24,8 @@ The repository also contains the offline evaluation pipeline and the stored eval
 ### 1. Clone the repository
 
 ```bash
-git clone <repository-url>
-cd med_project
+git clone https://github.com/tenistenperfect10/privacy-preserving-medical-qa.git
+cd privacy-preserving-medical-qa
 ```
 
 ### 2. Install the project dependencies
@@ -42,7 +42,7 @@ The recommended directory layout is:
 
 ```text
 project-parent/
-├── med_project/
+├── privacy-preserving-medical-qa/
 └── PRISM/
 ```
 
@@ -54,13 +54,7 @@ If PRISM is stored elsewhere, specify its location in `.env`:
 PRISM_PATH=/path/to/PRISM
 ```
 
-Some retained legacy code also contains compatibility support for RouteLLM. The current default runtime router does not require RouteLLM.
-
-If RouteLLM is used and stored elsewhere, its path can be configured with:
-
-```env
-ROUTELLM_PATH=/path/to/RouteLLM
-```
+Some legacy development scripts retain historical RouteLLM-related code. The current runtime uses the locally implemented `quality_aware` router and does not require a separate RouteLLM checkout.
 
 ### 4. Create the local environment file
 
@@ -504,25 +498,15 @@ max_output_tokens = 4096
 
 If the first response is shorter than the configured completeness threshold, the implementation performs one retry with a stricter completion instruction.
 
-### Legacy output file names
-
-Some output files still use the historical prefix:
+Runtime Gemini artifacts use the `gemini_` prefix, for example:
 
 ```text
-med_gemini
+outputs/gemini_external_prompt.txt
+outputs/gemini_cloud_response.txt
+outputs/gemini_debug.json
 ```
 
-for example:
-
-```text
-outputs/med_gemini_external_prompt.txt
-outputs/med_gemini_cloud_response.txt
-outputs/med_gemini_debug.json
-```
-
-These are legacy internal file names only.
-
-The actual external model used by the current system is Gemini 2.5 Flash.
+These runtime/debug files are generated locally and are ignored by Git.
 
 ---
 
@@ -531,6 +515,8 @@ The actual external model used by the current system is Gemini 2.5 Flash.
 After Gemini returns its response, reintegration is performed locally.
 
 The system loads the private placeholder mapping and performs deterministic placeholder-to-original replacement.
+
+For compatibility with cloud responses that shorten a typed placeholder, reintegration accepts both the full locally generated form, such as `[NAME_2: personal name hidden]`, and its shortened form `[NAME_2]`, provided that the placeholder exists in the local private mapping.
 
 The private runtime mapping is stored in:
 
@@ -577,7 +563,7 @@ Backend technical notes, routing information, privacy mappings, and debugging ar
 The main project structure is:
 
 ```text
-med_project/
+privacy-preserving-medical-qa/
 │
 ├── data/
 │   ├── liveqa_router_eval.csv
@@ -588,7 +574,7 @@ med_project/
 │   ├── liveqa_prism_eval/
 │   ├── liveqa_prism_eval_ablation/
 │   ├── liveqa_prism_eval_silver_labels/
-│   └── runtime output files
+│   └── stored thesis evaluation artifacts
 │
 ├── src/
 │   ├── 01_load_data.py
@@ -628,65 +614,40 @@ src/09_patient_qa_system.py
 
 ---
 
-## 10. External Source Dependencies
+## 10. External Source Dependency
 
 ### PRISM
 
-PRISM is maintained separately from this repository.
+PRISM is maintained separately from this repository and is required for the privacy stage.
 
 The recommended layout is:
 
 ```text
 project-parent/
-├── med_project/
+├── privacy-preserving-medical-qa/
 └── PRISM/
 ```
 
-The runtime privacy stage imports PRISM modules including:
+With this sibling-directory layout, the runtime can resolve the PRISM location automatically.
+
+The privacy stage imports PRISM components including:
 
 ```text
 edge_detection
 two_layer_ldp
 ```
 
-If PRISM is stored in another location, configure:
+If PRISM is stored elsewhere, configure its path in `.env`:
 
 ```env
 PRISM_PATH=/path/to/PRISM
 ```
 
-### RouteLLM
-
-Some retained legacy and compatibility code contains support for RouteLLM.
-
-The recommended optional layout is:
-
-```text
-project-parent/
-├── med_project/
-├── PRISM/
-└── RouteLLM/
-```
-
-If RouteLLM is located elsewhere:
-
-```env
-ROUTELLM_PATH=/path/to/RouteLLM
-```
-
-The default thesis runtime configuration uses:
-
-```env
-ROUTELLM_ROUTER=quality_aware
-```
-
-and the locally implemented routing logic in:
+Some legacy development scripts retain historical RouteLLM-related code. The current runtime does not require a separate RouteLLM checkout; routing is performed by the locally implemented `quality_aware` router in:
 
 ```text
 src/medical_cascade_decision_module.py
 ```
-
-Therefore, RouteLLM is not required for the default quality-aware routing path.
 
 ---
 
@@ -797,7 +758,6 @@ OPENAI_JUDGE_MODEL=gpt-4o-mini
 
 MED_PROJECT_ROOT=
 PRISM_PATH=
-ROUTELLM_PATH=
 
 
 # ============================================================
@@ -844,14 +804,13 @@ OPENAI_JUDGE_MODEL=gpt-4o-mini
 
 ### Optional paths
 
-If `med_project`, `PRISM`, and optional `RouteLLM` are arranged as sibling directories, explicit path overrides are normally unnecessary.
+If the repository and `PRISM` are arranged as sibling directories, explicit path overrides are normally unnecessary.
 
 Otherwise configure:
 
 ```env
-MED_PROJECT_ROOT=/path/to/med_project
+MED_PROJECT_ROOT=/path/to/privacy-preserving-medical-qa
 PRISM_PATH=/path/to/PRISM
-ROUTELLM_PATH=/path/to/RouteLLM
 ```
 
 ---
@@ -942,7 +901,7 @@ Runtime artifacts are written under:
 outputs/
 ```
 
-Important files include:
+Typical runtime files include:
 
 ```text
 outputs/current_patient_input.txt
@@ -957,19 +916,26 @@ outputs/prism_protected_patient_prompt.txt
 outputs/prism_patient_mapping_private.json
 outputs/prism_patient_report.json
 
-outputs/med_gemini_external_prompt.txt
-outputs/med_gemini_cloud_response.txt
-outputs/med_gemini_debug.json
-outputs/med_gemini_retry_debug.json
+outputs/gemini_external_prompt.txt
+outputs/gemini_cloud_response.txt
+outputs/gemini_debug.json
+outputs/gemini_retry_debug.json
 
 outputs/final_patient_answer.txt
 outputs/final_patient_report.json
 
-outputs/system_evaluation_report.json
 outputs/backend_run_log.txt
 ```
 
-The following file may contain original protected information:
+These per-run runtime and debug artifacts are generated locally and are excluded from the public repository through `.gitignore`. Stored thesis evaluation artifacts under the `outputs/liveqa_*` directories are intentionally retained.
+
+The repository may also contain aggregated system/evaluation reports such as:
+
+```text
+outputs/system_evaluation_report.json
+```
+
+The following runtime file may contain original protected information:
 
 ```text
 outputs/prism_patient_mapping_private.json
@@ -1084,7 +1050,7 @@ prism_then_gemini
 
 Both names refer to the Gemini external path.
 
-The evaluation dashboard contains compatibility handling for both identifiers.
+The current orchestrator normalizes the legacy identifier to `prism_then_gemini`, and the evaluation dashboard retains compatibility handling for stored historical results.
 
 ---
 
@@ -1341,7 +1307,7 @@ Sensitive runtime mappings such as:
 outputs/prism_patient_mapping_private.json
 ```
 
-may contain original protected values and should not be published as ordinary runtime artifacts.
+may contain original protected values and must remain local. Runtime/debug outputs are excluded through `.gitignore`, while the repository intentionally retains the fixed thesis evaluation artifacts required by the evaluation dashboards.
 
 ---
 
