@@ -67,3 +67,4 @@ outputs/gemini_cloud_response.txt
 outputs/gemini_debug.json
 outputs/gemini_retry_debug.json
 outputs/gemini_external_prompt.txt
+*.bak*
