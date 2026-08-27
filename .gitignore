@@ -60,3 +60,10 @@ outputs/prism_protected_patient_prompt.txt
 outputs/routellm_patient_prompt.txt
 outputs/routellm_patient_routing.json
 *.bak
+
+# Runtime-only Gemini and backend outputs
+outputs/backend_run_log.txt
+outputs/gemini_cloud_response.txt
+outputs/gemini_debug.json
+outputs/gemini_retry_debug.json
+outputs/gemini_external_prompt.txt
