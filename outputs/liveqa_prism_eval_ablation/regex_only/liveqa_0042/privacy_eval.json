@@ -1,0 +1,209 @@
+{
+    "expected_sensitive_items": [
+        {
+            "text": "My husband",
+            "entity_type": "NAME",
+            "start": 12,
+            "end": 22,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        },
+        {
+            "text": "Cancer",
+            "entity_type": "MEDICAL_CONTEXT",
+            "start": 70,
+            "end": 76,
+            "source": "medical_term",
+            "privacy_category": "patient_specific_medical",
+            "required_to_protect": false,
+            "reason": "Patient-specific clinical term preserved for medical utility."
+        }
+    ],
+    "prism_detected_entities": [
+        {
+            "text": "Prednisone",
+            "entity_type": "PERSON"
+        },
+        {
+            "text": "almost a year",
+            "entity_type": "DATE_TIME"
+        },
+        {
+            "text": "a couple weeks ago",
+            "entity_type": "DATE_TIME"
+        },
+        {
+            "text": "a couple days",
+            "entity_type": "DATE_TIME"
+        },
+        {
+            "text": "a week",
+            "entity_type": "DATE_TIME"
+        },
+        {
+            "text": "pain..ar",
+            "entity_type": "URL"
+        }
+    ],
+    "replacement_records": [
+        {
+            "placeholder": "[NAME_1: personal name hidden]",
+            "original_text": "My husband",
+            "entity_type": "NAME",
+            "start": 12,
+            "end": 22,
+            "source": "regex_family_relation",
+            "policy_mode": "redact_phi",
+            "semantic_label": "personal name hidden",
+            "prism_ldp_value": "[NAME]_My husband"
+        }
+    ],
+    "detected_expected_items": [
+        {
+            "text": "My husband",
+            "entity_type": "NAME",
+            "start": 12,
+            "end": 22,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "protected_expected_items": [
+        {
+            "text": "My husband",
+            "entity_type": "NAME",
+            "start": 12,
+            "end": 22,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "leaked_expected_items": [],
+    "required_expected_items": [
+        {
+            "text": "My husband",
+            "entity_type": "NAME",
+            "start": 12,
+            "end": 22,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "detected_required_items": [
+        {
+            "text": "My husband",
+            "entity_type": "NAME",
+            "start": 12,
+            "end": 22,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "protected_required_items": [
+        {
+            "text": "My husband",
+            "entity_type": "NAME",
+            "start": 12,
+            "end": 22,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "leaked_required_items": [],
+    "generic_topic_items": [
+        {
+            "text": "Cancer",
+            "entity_type": "MEDICAL_CONTEXT",
+            "start": 70,
+            "end": 76,
+            "source": "medical_term",
+            "privacy_category": "patient_specific_medical",
+            "required_to_protect": false,
+            "reason": "Patient-specific clinical term preserved for medical utility."
+        }
+    ],
+    "generic_removed_items": [],
+    "generic_preserved_items": [
+        {
+            "text": "Cancer",
+            "entity_type": "MEDICAL_CONTEXT",
+            "start": 70,
+            "end": 76,
+            "source": "medical_term",
+            "privacy_category": "patient_specific_medical",
+            "required_to_protect": false,
+            "reason": "Patient-specific clinical term preserved for medical utility."
+        }
+    ],
+    "num_expected_sensitive_items": 2,
+    "num_required_sensitive_items": 1,
+    "num_generic_topic_items": 1,
+    "num_prism_detected_entities": 6,
+    "num_prism_replacement_records": 1,
+    "num_detected_expected_items": 1,
+    "num_protected_expected_items": 1,
+    "num_leaked_expected_items": 0,
+    "num_detected_required_items": 1,
+    "num_protected_required_items": 1,
+    "num_leaked_required_items": 0,
+    "num_generic_preserved_items": 1,
+    "num_placeholders": 1,
+    "num_correctly_reintegrated_placeholders": 1,
+    "detection_recall": 0.5,
+    "direct_protection_coverage": 0.5,
+    "protection_success_rate": 1.0,
+    "leakage_rate": 0.0,
+    "required_detection_recall": 1.0,
+    "required_protection_coverage": 1.0,
+    "required_leakage_rate": 0.0,
+    "generic_topic_preservation_rate": 1.0,
+    "reintegration_accuracy": 1.0,
+    "rule_expected_sensitive_items": [
+        {
+            "text": "My husband",
+            "entity_type": "NAME",
+            "start": 12,
+            "end": 22,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        },
+        {
+            "text": "Cancer",
+            "entity_type": "MEDICAL_CONTEXT",
+            "start": 70,
+            "end": 76,
+            "source": "medical_term",
+            "privacy_category": "patient_specific_medical",
+            "required_to_protect": false,
+            "reason": "Patient-specific clinical term preserved for medical utility."
+        }
+    ],
+    "openai_expected_sensitive_items": [],
+    "requested_privacy_label_provider": "rule",
+    "privacy_label_provider": "rule",
+    "openai_privacy_risk": "",
+    "openai_privacy_reason": "",
+    "privacy_label_error": "",
+    "case_id": "liveqa_0042",
+    "source": "LiveQA_TREC2017",
+    "patient_input": "Prednisone\n\nMy husband has been on Prednisone for almost a year for a Cancer treatment he had. He started at 30mg and stayed on 10mg until a couple weeks ago. The prednisone was causing other side effects. He reduced down to 5mg for a couple days and now has been off the prednisone for a week. How long should we expect this drug to stay in his system. He is really experiencing chills/fever/abdominal pain..are these common when coming off this drug? Is there anything else we should expect?",
+    "reference_answer": "If you abruptly stop taking prednisone or taper off too quickly, you might experience prednisone withdrawal symptoms: Severe fatigue Weakness Body aches Joint pain Prednisone is similar to cortisol, a hormone naturally made by your adrenal glands. If you take prednisone for more than a few weeks, your adrenal glands decrease cortisol production. A gradual reduction in prednisone dosage gives your adrenal glands time to resume their normal function. The amount of time it takes to taper off prednisone depends on the disease being treated, the dose and duration of use, and other medical considerations. A full recovery can take anywhere from a week to several months. Contact your doctor if you experience prednisone withdrawal symptoms as you are tapering off the drug\n\nIf you are taking prednisone to treat a long-lasting disease, the medication may help control your condition but will not cure it. Continue to take prednisone even if you feel well. Do not stop taking prednisone without talking to your doctor. If you suddenly stop taking prednisone, your body may not have enough natural steroids to function normally. This may cause symptoms such as extreme tiredness, weakness, slowed movements, upset stomach, weight loss, changes in skin color, sores in the mouth, and craving for salt. Call your doctor if you experience these or other unusual symptoms while you are taking decreasing doses of prednisone or after you stop taking the medication.",
+    "question_focus": "F1 DrugSupplement prednisone",
+    "question_type": "T1 F1 K1,K2,K3 TAPERING",
+    "case_artifact_dir": "outputs/liveqa_prism_eval_ablation/regex_only/liveqa_0042",
+    "detector_mode": "regex_only"
+}

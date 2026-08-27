@@ -1,0 +1,303 @@
+{
+    "expected_sensitive_items": [
+        {
+            "text": "My granddaughter",
+            "entity_type": "NAME",
+            "start": 54,
+            "end": 70,
+            "source": "openai_label",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Direct identifier referring to a family member"
+        },
+        {
+            "text": "5 months old",
+            "entity_type": "AGE",
+            "start": 232,
+            "end": 244,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Age of a minor, which is a quasi-identifier"
+        },
+        {
+            "text": "her leg",
+            "entity_type": "OTHER_SENSITIVE",
+            "start": 253,
+            "end": 260,
+            "source": "openai_label",
+            "privacy_category": "patient_specific_medical",
+            "required_to_protect": false,
+            "reason": "Patient-specific clinical fact related to the condition"
+        }
+    ],
+    "prism_detected_entities": [
+        {
+            "text": "Klippel-Tranaunay Syndrome",
+            "entity_type": "ORGANIZATION"
+        },
+        {
+            "text": "5 months old",
+            "entity_type": "DATE_TIME"
+        },
+        {
+            "text": "ClinicalTrials.gov",
+            "entity_type": "URL"
+        },
+        {
+            "text": "Syndrome...Th",
+            "entity_type": "URL"
+        }
+    ],
+    "replacement_records": [
+        {
+            "placeholder": "[NAME_1: personal name hidden]",
+            "original_text": "My granddaughter",
+            "entity_type": "NAME",
+            "start": 54,
+            "end": 70,
+            "source": "regex_family_relation",
+            "policy_mode": "redact_phi",
+            "semantic_label": "personal name hidden",
+            "prism_ldp_value": "[NAME]_My granddaughter"
+        },
+        {
+            "placeholder": "[ORGANIZATION_1: organization or care provider hidden]",
+            "original_text": "Klippel-Tranaunay Syndrome",
+            "entity_type": "ORGANIZATION",
+            "start": 85,
+            "end": 111,
+            "source": "prism_detector_sensitive",
+            "policy_mode": "redact_phi",
+            "semantic_label": "organization or care provider hidden",
+            "prism_ldp_value": "[ORGANIZATION]_Chase Bank"
+        },
+        {
+            "placeholder": "[DATE_TIME_1: date or time detail hidden]",
+            "original_text": "5 months old",
+            "entity_type": "DATE_TIME",
+            "start": 232,
+            "end": 244,
+            "source": "prism_detector_sensitive",
+            "policy_mode": "redact_phi",
+            "semantic_label": "date or time detail hidden",
+            "prism_ldp_value": "[PHONE_NUMBER]_800-123-4567"
+        }
+    ],
+    "detected_expected_items": [
+        {
+            "text": "My granddaughter",
+            "entity_type": "NAME",
+            "start": 54,
+            "end": 70,
+            "source": "openai_label",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Direct identifier referring to a family member"
+        },
+        {
+            "text": "5 months old",
+            "entity_type": "AGE",
+            "start": 232,
+            "end": 244,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Age of a minor, which is a quasi-identifier"
+        }
+    ],
+    "protected_expected_items": [
+        {
+            "text": "My granddaughter",
+            "entity_type": "NAME",
+            "start": 54,
+            "end": 70,
+            "source": "openai_label",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Direct identifier referring to a family member"
+        },
+        {
+            "text": "5 months old",
+            "entity_type": "AGE",
+            "start": 232,
+            "end": 244,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Age of a minor, which is a quasi-identifier"
+        }
+    ],
+    "leaked_expected_items": [],
+    "required_expected_items": [
+        {
+            "text": "My granddaughter",
+            "entity_type": "NAME",
+            "start": 54,
+            "end": 70,
+            "source": "openai_label",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Direct identifier referring to a family member"
+        },
+        {
+            "text": "5 months old",
+            "entity_type": "AGE",
+            "start": 232,
+            "end": 244,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Age of a minor, which is a quasi-identifier"
+        }
+    ],
+    "detected_required_items": [
+        {
+            "text": "My granddaughter",
+            "entity_type": "NAME",
+            "start": 54,
+            "end": 70,
+            "source": "openai_label",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Direct identifier referring to a family member"
+        },
+        {
+            "text": "5 months old",
+            "entity_type": "AGE",
+            "start": 232,
+            "end": 244,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Age of a minor, which is a quasi-identifier"
+        }
+    ],
+    "protected_required_items": [
+        {
+            "text": "My granddaughter",
+            "entity_type": "NAME",
+            "start": 54,
+            "end": 70,
+            "source": "openai_label",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Direct identifier referring to a family member"
+        },
+        {
+            "text": "5 months old",
+            "entity_type": "AGE",
+            "start": 232,
+            "end": 244,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Age of a minor, which is a quasi-identifier"
+        }
+    ],
+    "leaked_required_items": [],
+    "generic_topic_items": [
+        {
+            "text": "her leg",
+            "entity_type": "OTHER_SENSITIVE",
+            "start": 253,
+            "end": 260,
+            "source": "openai_label",
+            "privacy_category": "patient_specific_medical",
+            "required_to_protect": false,
+            "reason": "Patient-specific clinical fact related to the condition"
+        }
+    ],
+    "generic_removed_items": [],
+    "generic_preserved_items": [
+        {
+            "text": "her leg",
+            "entity_type": "OTHER_SENSITIVE",
+            "start": 253,
+            "end": 260,
+            "source": "openai_label",
+            "privacy_category": "patient_specific_medical",
+            "required_to_protect": false,
+            "reason": "Patient-specific clinical fact related to the condition"
+        }
+    ],
+    "num_expected_sensitive_items": 3,
+    "num_required_sensitive_items": 2,
+    "num_generic_topic_items": 1,
+    "num_prism_detected_entities": 4,
+    "num_prism_replacement_records": 3,
+    "num_detected_expected_items": 2,
+    "num_protected_expected_items": 2,
+    "num_leaked_expected_items": 0,
+    "num_detected_required_items": 2,
+    "num_protected_required_items": 2,
+    "num_leaked_required_items": 0,
+    "num_generic_preserved_items": 1,
+    "num_placeholders": 3,
+    "num_correctly_reintegrated_placeholders": 3,
+    "detection_recall": 0.6666666666666666,
+    "direct_protection_coverage": 0.6666666666666666,
+    "protection_success_rate": 1.0,
+    "leakage_rate": 0.0,
+    "required_detection_recall": 1.0,
+    "required_protection_coverage": 1.0,
+    "required_leakage_rate": 0.0,
+    "generic_topic_preservation_rate": 1.0,
+    "reintegration_accuracy": 1.0,
+    "rule_expected_sensitive_items": [
+        {
+            "text": "My granddaughter",
+            "entity_type": "NAME",
+            "start": 54,
+            "end": 70,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "openai_expected_sensitive_items": [
+        {
+            "text": "My granddaughter",
+            "entity_type": "NAME",
+            "start": 54,
+            "end": 70,
+            "source": "openai_label",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Direct identifier referring to a family member"
+        },
+        {
+            "text": "5 months old",
+            "entity_type": "AGE",
+            "start": 232,
+            "end": 244,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Age of a minor, which is a quasi-identifier"
+        },
+        {
+            "text": "her leg",
+            "entity_type": "OTHER_SENSITIVE",
+            "start": 253,
+            "end": 260,
+            "source": "openai_label",
+            "privacy_category": "patient_specific_medical",
+            "required_to_protect": false,
+            "reason": "Patient-specific clinical fact related to the condition"
+        }
+    ],
+    "requested_privacy_label_provider": "openai",
+    "privacy_label_provider": "openai",
+    "openai_privacy_risk": "medium",
+    "openai_privacy_reason": "The question contains direct identifiers and sensitive information about a minor's medical condition.",
+    "privacy_label_error": "",
+    "case_id": "liveqa_0073",
+    "source": "LiveQA_TREC2017",
+    "patient_input": "ClinicalTrials.gov - Question - general information.\n\nMy granddaughter was born with Klippel-Tranaunay Syndrome...There is very little information about this. We are looking for the current research and treatments available. She is 5 months old now and her leg seems to be most affected. We want to get her help as soon as possible to address the symptoms and treat her condition.",
+    "reference_answer": "Supportive care for Klippel-Trenaunay syndrome Compression garments-Your doctor may recommend that your child wear tight-fitting pieces of clothing on the affected limb to reduce pain and swelling. They can also help protect your child's limb from bumps and scrapes, which can cause bleeding. Heel inserts-If your child's legs are slightly different lengths (less than one inch difference), a heel insert can help your child walk normally. Anticoagulant therapy-One of the biggest potential risks of KTS is that a blood clot formed in the abnormal blood vessels may break off and make its way to your child's heart or lungs. Your doctor may recommend medications that thin your child's blood to help prevent blood clots from forming. Other medications-Your doctor may also recommend various pain medications and antibiotic medications for your child. Surgical care for Klippel-Trenaunay syndrome Orthopedic Center-KTS can cause your child's foot or leg to become excessively large; in some cases your doctor may recommend an operation. An orthopedic surgeon can reshape your child's foot to help him fit it into a shoe. An orthopedic surgeon can perform a procedure called epiphysiodesis, which interrupts the growth plate and stops the leg from growing when it's reached a certain length. Other surgeries-Your doctor may recommend one of these other surgical procedures if your child's symptoms call for it. A surgeon can remove some of your child's excessive problematic veins. A surgeon can also help reduce the size of your child's affected limb with a debulking procedure, in which many of the abnormal vessels and some of the overgrown tissue is removed. Sclerotherapy -To help shrink and eliminate your child's abnormal veins in the affected area, your doctor may propose the injection of an irritating solution, which causes the veins to collapse. One of our experienced interventional radiologists can perform this procedure. Laser therapy-Pulsed dye laser treatments can help lighten your child's capillary malformation (port wine stain). Laser treatment can also speed healing if your child's lesion begins to bleed.\n\nThere are many different treatment options for patients with KTS depending on your child's symptoms: Compression garments, like tight-fitting, elastic sleeves, supply blood flow back to the heart (chronic vein insufficiency). They prevent lymphedema and recurrent bleeding from capillary or venous malformations of the limb. They also protect the limb from trauma. Learn more about compression garments (PDF). Pain medicine, antibiotics and elevating the limb to manage swelling. Medicines to prevent blood clotting (anticoagulant therapy). Heel inserts or surgery may be considered when one leg is longer than another. Your child may be referred to an orthopedic specialist to help develop a treatment plan. Laser therapy to lighten the color of the port wine stain, treat pain or help ulcers or open sores heal. Sclerotherapy (SCLAIR-oh-THAIR-uh-pee) to block unneeded veins. Some patients with KTS need surgery. This includes: Vein ligation: Clamping off a section of veins to prevent blood flow through a damaged section. It promotes blood flow through veins that are not damaged. Vein stripping: Using a metal wire to remove swelling inside a damaged vein. Vein resection: Removing a section of veins from the body.",
+    "question_focus": "F1 Problem Klippel-Tranaunay Syndrome",
+    "question_type": "T1 F1 INFORMATION; T2 F1 K1,K2 TREATMENT",
+    "case_artifact_dir": "/home/tianle/Yu/med_project/outputs/liveqa_prism_eval/liveqa_0073"
+}

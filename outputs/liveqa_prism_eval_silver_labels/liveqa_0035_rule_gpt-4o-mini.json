@@ -1,0 +1,52 @@
+{
+    "expected_sensitive_items": [
+        {
+            "text": "Swan",
+            "entity_type": "ORGANIZATION",
+            "start": 0,
+            "end": 4,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        },
+        {
+            "text": "0869-0871-43",
+            "entity_type": "PHONE_OR_ID",
+            "start": 9,
+            "end": 21,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "rule_expected_sensitive_items": [
+        {
+            "text": "Swan",
+            "entity_type": "ORGANIZATION",
+            "start": 0,
+            "end": 4,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        },
+        {
+            "text": "0869-0871-43",
+            "entity_type": "PHONE_OR_ID",
+            "start": 9,
+            "end": 21,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "openai_expected_sensitive_items": [],
+    "requested_privacy_label_provider": "rule",
+    "privacy_label_provider": "rule",
+    "openai_privacy_risk": "",
+    "openai_privacy_reason": "",
+    "privacy_label_error": ""
+}

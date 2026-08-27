@@ -1,0 +1,65 @@
+{
+    "method": "PRISM-assisted PHI de-identification with clinical content preservation",
+    "detector_mode": "combined",
+    "input_file": "/home/tianle/Yu/med_project/outputs/current_patient_input.txt",
+    "risk_score": 0.3,
+    "privacy_context_score": 0.0,
+    "num_detected_entities_by_prism": 1,
+    "num_prism_phi_candidates": 1,
+    "num_regex_phi_candidates": 1,
+    "num_candidate_phi_entities": 2,
+    "num_redacted_phi_entities": 2,
+    "num_preserved_clinical_entities": 0,
+    "risk_level": "low",
+    "candidate_sources": {
+        "prism_detector": 1,
+        "regex_identifier": 1
+    },
+    "detection_result": {
+        "prompt": "general health\n\nHi I have a toddler 22 months and he was long exposure to car seat when he was infant and developed a flat head by then that was resolved, but since then he seems like his back is not well, he only sleep on his tummy, he hates to lay down on his back , he has a bad sitting position when on his car seat and other thing, I was wondering if he may need an evaluation to avoid further damage to his back, please let me know what kinf of doctor should I see, cause his pedi. Dr. Does not has any concerns about it. Thanks.",
+        "entities": [
+            [
+                "DATE_TIME",
+                26,
+                45,
+                "a toddler 22 months"
+            ]
+        ],
+        "risk_score": 0.3,
+        "privacy_context_score": 0.0,
+        "sensitivity_labels": [
+            0
+        ],
+        "needs_protection": false,
+        "has_personal_context": false,
+        "protected_entities": [],
+        "factual_entities": [
+            [
+                "DATE_TIME",
+                26,
+                45,
+                "a toddler 22 months"
+            ]
+        ]
+    },
+    "phi_focused_deidentification_used": true,
+    "placeholder_protection_policy": {
+        "direct_identifiers": "exact value replaced with opaque placeholder",
+        "age": "exact age replaced by age group",
+        "dates_locations_contacts_ids": "redacted or generalized before cloud transmission",
+        "clinical_terms": "symptoms, diagnoses, medications, tests, and measurements are preserved unless directly identifying",
+        "risk_level": "coarse local classification included; exact risk score is not transmitted"
+    },
+    "clinical_content_preservation": {
+        "preserved_clinical_entities": [],
+        "protected_prompt_contains": [
+            "age group",
+            "clinical symptoms",
+            "diagnoses",
+            "medications",
+            "tests and measurements",
+            "risk level"
+        ]
+    },
+    "cloud_transmission_strategy": "phi_placeholders_with_preserved_clinical_context"
+}

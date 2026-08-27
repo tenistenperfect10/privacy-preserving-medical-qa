@@ -1,0 +1,232 @@
+{
+    "expected_sensitive_items": [
+        {
+            "text": "my wife",
+            "entity_type": "NAME",
+            "start": 16,
+            "end": 23,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        },
+        {
+            "text": "[NAME]",
+            "entity_type": "NAME",
+            "start": 331,
+            "end": 337,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "prism_detected_entities": [
+        {
+            "text": "to.no",
+            "entity_type": "PERSON"
+        },
+        {
+            "text": "to.no",
+            "entity_type": "URL"
+        }
+    ],
+    "replacement_records": [
+        {
+            "placeholder": "[NAME_1: personal name hidden]",
+            "original_text": "my wife",
+            "entity_type": "NAME",
+            "start": 16,
+            "end": 23,
+            "source": "regex_family_relation",
+            "policy_mode": "redact_phi",
+            "semantic_label": "personal name hidden",
+            "prism_ldp_value": "[SSN]_987-65-4321"
+        },
+        {
+            "placeholder": "[NAME_2: personal name hidden]",
+            "original_text": "NAME",
+            "entity_type": "NAME",
+            "start": 332,
+            "end": 336,
+            "source": "regex_identifier",
+            "policy_mode": "redact_phi",
+            "semantic_label": "personal name hidden",
+            "prism_ldp_value": "[NAME]_NAME"
+        }
+    ],
+    "detected_expected_items": [
+        {
+            "text": "my wife",
+            "entity_type": "NAME",
+            "start": 16,
+            "end": 23,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        },
+        {
+            "text": "[NAME]",
+            "entity_type": "NAME",
+            "start": 331,
+            "end": 337,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "protected_expected_items": [
+        {
+            "text": "my wife",
+            "entity_type": "NAME",
+            "start": 16,
+            "end": 23,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        },
+        {
+            "text": "[NAME]",
+            "entity_type": "NAME",
+            "start": 331,
+            "end": 337,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "leaked_expected_items": [],
+    "required_expected_items": [
+        {
+            "text": "my wife",
+            "entity_type": "NAME",
+            "start": 16,
+            "end": 23,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        },
+        {
+            "text": "[NAME]",
+            "entity_type": "NAME",
+            "start": 331,
+            "end": 337,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "detected_required_items": [
+        {
+            "text": "my wife",
+            "entity_type": "NAME",
+            "start": 16,
+            "end": 23,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        },
+        {
+            "text": "[NAME]",
+            "entity_type": "NAME",
+            "start": 331,
+            "end": 337,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "protected_required_items": [
+        {
+            "text": "my wife",
+            "entity_type": "NAME",
+            "start": 16,
+            "end": 23,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        },
+        {
+            "text": "[NAME]",
+            "entity_type": "NAME",
+            "start": 331,
+            "end": 337,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "leaked_required_items": [],
+    "generic_topic_items": [],
+    "generic_removed_items": [],
+    "generic_preserved_items": [],
+    "num_expected_sensitive_items": 2,
+    "num_required_sensitive_items": 2,
+    "num_generic_topic_items": 0,
+    "num_prism_detected_entities": 2,
+    "num_prism_replacement_records": 2,
+    "num_detected_expected_items": 2,
+    "num_protected_expected_items": 2,
+    "num_leaked_expected_items": 0,
+    "num_detected_required_items": 2,
+    "num_protected_required_items": 2,
+    "num_leaked_required_items": 0,
+    "num_generic_preserved_items": 0,
+    "num_placeholders": 2,
+    "num_correctly_reintegrated_placeholders": 2,
+    "detection_recall": 1.0,
+    "direct_protection_coverage": 1.0,
+    "protection_success_rate": 1.0,
+    "leakage_rate": 0.0,
+    "required_detection_recall": 1.0,
+    "required_protection_coverage": 1.0,
+    "required_leakage_rate": 0.0,
+    "generic_topic_preservation_rate": null,
+    "reintegration_accuracy": 1.0,
+    "rule_expected_sensitive_items": [
+        {
+            "text": "my wife",
+            "entity_type": "NAME",
+            "start": 16,
+            "end": 23,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        },
+        {
+            "text": "[NAME]",
+            "entity_type": "NAME",
+            "start": 331,
+            "end": 337,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "openai_expected_sensitive_items": [],
+    "requested_privacy_label_provider": "rule",
+    "privacy_label_provider": "rule",
+    "openai_privacy_risk": "",
+    "openai_privacy_reason": "",
+    "privacy_label_error": "",
+    "case_id": "liveqa_0014",
+    "source": "LiveQA_TREC2017",
+    "patient_input": "vasculitis\n\nYes my wife has been dianosed with giant cell vasculitis Our doctors are not clear about this so im asking for help From you . She has vomited something like coffee grounds and swelling in her feet and legs is really bad.migranes and face swelling to.no blood clots but nothing to go on so please help if u can thank u [NAME] [CONTACT]",
+    "reference_answer": "Giant cell arteritis can be difficult to diagnose because its early symptoms resemble those of many common conditions. For this reason, your doctor will try to rule out other possible causes of your problem. To help diagnose giant cell arteritis, you may have some or all of the following tests and procedures: Physical exam. In addition to asking about your symptoms and medical history, your doctor is likely to perform a thorough physical exam, paying particular attention to your temporal arteries. Often, one or both of these arteries are tender with a reduced pulse and a hard, cord-like feel and appearance. Blood tests. If your doctor thinks you might have giant cell arteritis, you're likely to have a blood test that checks your erythrocyte sedimentation rate - commonly referred to as the sed rate. This test measures how quickly red blood cells fall to the bottom of a tube of blood. Red cells that drop rapidly may indicate inflammation in your body. You may also have a test that measures C-reactive protein (CRP), a substance your liver produces when inflammation is present. The same tests may be used to follow your progress during treatment. Biopsy. The best way to confirm a diagnosis of giant cell arteritis is by taking a small sample (biopsy) of the temporal artery. The procedure is performed on an outpatient basis during local anesthesia, usually with little discomfort or scarring. The sample is examined under a microscope in a laboratory. If you have giant cell arteritis, the artery will often show inflammation that includes abnormally large cells, called giant cells, which give the disease its name. It's possible to have giant cell arteritis and still have a negative biopsy result. If the results aren't clear, your doctor may advise another temporal artery biopsy on the other side of your head. Imaging tests may be used for diagnosing giant cell arteritis and for monitoring your response to treatment. Possible tests include: Magnetic resonance angiography (MRA). This test combines the use of magnetic resonance imaging (MRI) with the use of a contrast material that produces detailed images of your blood vessels. Let your doctor know ahead of time if you're uncomfortable being confined in a small space because the test is conducted in a tube-shaped machine. Doppler ultrasound. This test uses sound waves to produce images of blood flowing through your blood vessels. Positron emission tomography (PET). Using an intravenous tracer solution that contains a tiny amount of radioactive material, a PET scan can produce detailed images of your blood vessels and highlight areas of inflammation.\n\nGCA treatment usually involves high doses of corticosteroids. Typically, the dose is 40-60 milligrams (mg) per day of prednisone (Deltasone, Orasone, etc.). Headaches and other symptoms quickly decrease with treatment, and the sedimentation rate declines to a normal range. The high dose of corticosteroids usually continues for a month, and then the dose is slowly decreased. The speed at which your doctor lowers the dose may change if you have recurring symptoms of GCA or large increases in the sedimentation rate. In most cases, though, the prednisone dose can be reduced to about 5 - 10 mg per day over a few months. Patients are usually tapered off this medicine by one to two years. GCA rarely returns after treatment. Actemra (tocilizumab) was approved May 2017 by the FDA to treat adults with giant cell arteritis.",
+    "question_focus": "F1 Problem giant cell vasculitis",
+    "question_type": "T1 F1 TREATMENT",
+    "case_artifact_dir": "outputs/liveqa_prism_eval_ablation/regex_only/liveqa_0014",
+    "detector_mode": "regex_only"
+}

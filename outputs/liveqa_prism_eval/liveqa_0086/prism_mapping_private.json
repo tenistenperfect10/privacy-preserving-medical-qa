@@ -1,0 +1,53 @@
+{
+    "method": "PRISM-assisted PHI placeholder mapping with preserved clinical content",
+    "epsilon_total": 2.0,
+    "alpha": 0.5,
+    "replacement_records": [
+        {
+            "placeholder": "[LOCATION_1: geographic location hidden]",
+            "original_text": "Southern California",
+            "entity_type": "LOCATION",
+            "start": 94,
+            "end": 113,
+            "source": "prism_detector_sensitive",
+            "policy_mode": "redact_phi",
+            "semantic_label": "geographic location hidden",
+            "prism_ldp_value": "[PERSON]_Robert"
+        },
+        {
+            "placeholder": "[LOCATION_2: geographic location hidden]",
+            "original_text": "LA County",
+            "entity_type": "LOCATION",
+            "start": 153,
+            "end": 162,
+            "source": "prism_detector_sensitive",
+            "policy_mode": "redact_phi",
+            "semantic_label": "geographic location hidden",
+            "prism_ldp_value": "[ORGANIZATION]_PNC Bank"
+        },
+        {
+            "placeholder": "[LOCATION_3: geographic location hidden]",
+            "original_text": "Riverside County",
+            "entity_type": "LOCATION",
+            "start": 171,
+            "end": 187,
+            "source": "prism_detector_sensitive",
+            "policy_mode": "redact_phi",
+            "semantic_label": "geographic location hidden",
+            "prism_ldp_value": "[IP_ADDRESS]_172.16.0.1"
+        },
+        {
+            "placeholder": "[ORGANIZATION_1: organization or care provider hidden]",
+            "original_text": "EDS",
+            "entity_type": "ORGANIZATION",
+            "start": 218,
+            "end": 221,
+            "source": "prism_detector_sensitive",
+            "policy_mode": "redact_phi",
+            "semantic_label": "organization or care provider hidden",
+            "prism_ldp_value": "[IP_ADDRESS]_203.0.113.1"
+        }
+    ],
+    "preserved_clinical_entities": [],
+    "privacy_note": "This file contains original sensitive patient entities, PRISM LDP values, and local placeholders. The external prompt redacts identity-bearing PHI while preserving clinical content needed for diagnostic support; this mapping file must remain local and must not be sent to external cloud models."
+}

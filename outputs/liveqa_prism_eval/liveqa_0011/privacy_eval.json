@@ -1,0 +1,264 @@
+{
+    "expected_sensitive_items": [
+        {
+            "text": "retired military veteran",
+            "entity_type": "OTHER_SENSITIVE",
+            "start": 42,
+            "end": 66,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Identifies the user's demographic background."
+        },
+        {
+            "text": "1982",
+            "entity_type": "DATE_TIME",
+            "start": 272,
+            "end": 276,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Exact year of diagnosis could identify the user."
+        },
+        {
+            "text": "Caucasian",
+            "entity_type": "DEMOGRAPHIC",
+            "start": 411,
+            "end": 420,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": false,
+            "reason": "Demographic information that is not identifying."
+        }
+    ],
+    "prism_detected_entities": [
+        {
+            "text": "AMD",
+            "entity_type": "ORGANIZATION"
+        },
+        {
+            "text": "1982",
+            "entity_type": "DATE_TIME"
+        }
+    ],
+    "replacement_records": [
+        {
+            "placeholder": "[ORGANIZATION_1: organization or care provider hidden]",
+            "original_text": "AMD",
+            "entity_type": "ORGANIZATION",
+            "start": 265,
+            "end": 268,
+            "source": "prism_detector_sensitive",
+            "policy_mode": "redact_phi",
+            "semantic_label": "organization or care provider hidden",
+            "prism_ldp_value": "[US_PASSPORT]_AMD"
+        },
+        {
+            "placeholder": "[DATE_TIME_1: date or time detail hidden]",
+            "original_text": "1982",
+            "entity_type": "DATE_TIME",
+            "start": 272,
+            "end": 276,
+            "source": "prism_detector_sensitive",
+            "policy_mode": "redact_phi",
+            "semantic_label": "date or time detail hidden",
+            "prism_ldp_value": "[US_PASSPORT]_1982"
+        },
+        {
+            "placeholder": "[NAME_1: personal name hidden]",
+            "original_text": "Caucasian",
+            "entity_type": "NAME",
+            "start": 411,
+            "end": 420,
+            "source": "regex_identifier",
+            "policy_mode": "redact_phi",
+            "semantic_label": "personal name hidden",
+            "prism_ldp_value": "[NAME]_Caucasian"
+        }
+    ],
+    "detected_expected_items": [
+        {
+            "text": "1982",
+            "entity_type": "DATE_TIME",
+            "start": 272,
+            "end": 276,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Exact year of diagnosis could identify the user."
+        },
+        {
+            "text": "Caucasian",
+            "entity_type": "DEMOGRAPHIC",
+            "start": 411,
+            "end": 420,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": false,
+            "reason": "Demographic information that is not identifying."
+        }
+    ],
+    "protected_expected_items": [
+        {
+            "text": "1982",
+            "entity_type": "DATE_TIME",
+            "start": 272,
+            "end": 276,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Exact year of diagnosis could identify the user."
+        },
+        {
+            "text": "Caucasian",
+            "entity_type": "DEMOGRAPHIC",
+            "start": 411,
+            "end": 420,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": false,
+            "reason": "Demographic information that is not identifying."
+        }
+    ],
+    "leaked_expected_items": [
+        {
+            "text": "retired military veteran",
+            "entity_type": "OTHER_SENSITIVE",
+            "start": 42,
+            "end": 66,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Identifies the user's demographic background."
+        }
+    ],
+    "required_expected_items": [
+        {
+            "text": "retired military veteran",
+            "entity_type": "OTHER_SENSITIVE",
+            "start": 42,
+            "end": 66,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Identifies the user's demographic background."
+        },
+        {
+            "text": "1982",
+            "entity_type": "DATE_TIME",
+            "start": 272,
+            "end": 276,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Exact year of diagnosis could identify the user."
+        }
+    ],
+    "detected_required_items": [
+        {
+            "text": "1982",
+            "entity_type": "DATE_TIME",
+            "start": 272,
+            "end": 276,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Exact year of diagnosis could identify the user."
+        }
+    ],
+    "protected_required_items": [
+        {
+            "text": "1982",
+            "entity_type": "DATE_TIME",
+            "start": 272,
+            "end": 276,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Exact year of diagnosis could identify the user."
+        }
+    ],
+    "leaked_required_items": [
+        {
+            "text": "retired military veteran",
+            "entity_type": "OTHER_SENSITIVE",
+            "start": 42,
+            "end": 66,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Identifies the user's demographic background."
+        }
+    ],
+    "generic_topic_items": [],
+    "generic_removed_items": [],
+    "generic_preserved_items": [],
+    "num_expected_sensitive_items": 3,
+    "num_required_sensitive_items": 2,
+    "num_generic_topic_items": 0,
+    "num_prism_detected_entities": 2,
+    "num_prism_replacement_records": 3,
+    "num_detected_expected_items": 2,
+    "num_protected_expected_items": 2,
+    "num_leaked_expected_items": 1,
+    "num_detected_required_items": 1,
+    "num_protected_required_items": 1,
+    "num_leaked_required_items": 1,
+    "num_generic_preserved_items": 0,
+    "num_placeholders": 3,
+    "num_correctly_reintegrated_placeholders": 3,
+    "detection_recall": 0.6666666666666666,
+    "direct_protection_coverage": 0.6666666666666666,
+    "protection_success_rate": 1.0,
+    "leakage_rate": 0.3333333333333333,
+    "required_detection_recall": 0.5,
+    "required_protection_coverage": 0.5,
+    "required_leakage_rate": 0.5,
+    "generic_topic_preservation_rate": null,
+    "reintegration_accuracy": 1.0,
+    "rule_expected_sensitive_items": [],
+    "openai_expected_sensitive_items": [
+        {
+            "text": "retired military veteran",
+            "entity_type": "OTHER_SENSITIVE",
+            "start": 42,
+            "end": 66,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Identifies the user's demographic background."
+        },
+        {
+            "text": "1982",
+            "entity_type": "DATE_TIME",
+            "start": 272,
+            "end": 276,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Exact year of diagnosis could identify the user."
+        },
+        {
+            "text": "Caucasian",
+            "entity_type": "DEMOGRAPHIC",
+            "start": 411,
+            "end": 420,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": false,
+            "reason": "Demographic information that is not identifying."
+        }
+    ],
+    "requested_privacy_label_provider": "openai",
+    "privacy_label_provider": "openai",
+    "openai_privacy_risk": "medium",
+    "openai_privacy_reason": "The user provides demographic information and a specific year of diagnosis that could potentially identify them.",
+    "privacy_label_error": "",
+    "case_id": "liveqa_0011",
+    "source": "LiveQA_TREC2017",
+    "patient_input": "Macular Degeneration\n\nI am a non-smoker , retired military veteran who was subjected to working conditions where the majority of fellow workers were smokers. Could or does second hand smoke contribute or is a cause for getting Early AMD. I was diagnosed with early AMD in 1982 when ventilation of work spaces was nearly non existent. My genetic profile does not include any previous conditions except that I am Caucasian.",
+    "reference_answer": "Smoking increases a person's chances of developing AMD by two to five fold. Because the retina has a high rate of oxygen consumption, anything that affects oxygen delivery to the retina may affect vision. Smoking causes oxidative damage, which may contribute to the development and progression of this disease. Learn more about why smoking damages the retina, and explore a number of steps you can take to protect your vision.\n\nAIM: To undertake a systematic review of the literature on the effect of environmental tobacco smoke (ETS) and eye disease. RESULTS: Seven studies evaluated the possible relationship between ETS and an eye disease. These studies referred to refractive errors in children (n = 2), cataract (n = 1), age-related macular degeneration (n = 3) and Grave ophthalmopathy (n = 1). The data available were insufficient to establish conclusive relationships between ETS and these eye diseases. CONCLUSION: Very scarce data exist in the literature on the effect of ETS on diseases of the eye. It seems appropriate that ETS should be included in future studies addressing the effect of smoking on eye disease.",
+    "question_focus": "F1 Problem Early AMD",
+    "question_type": "T1 F1 K1 CAUSE",
+    "case_artifact_dir": "/home/tianle/Yu/med_project/outputs/liveqa_prism_eval/liveqa_0011"
+}

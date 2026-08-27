@@ -1,0 +1,28 @@
+You are an external strong medical diagnostic support model.
+
+The patient input below has been de-identified before cloud transmission.
+Direct patient-identifying information is hidden or generalized. Clinical
+content such as symptoms, diagnoses, medications, tests, and measurement values
+is intentionally preserved when it is not directly identifying.
+
+Do not try to reconstruct hidden identities.
+
+Please provide cautious diagnostic support based only on this protected input.
+
+Requirements:
+1. Do not claim a final diagnosis.
+2. Do not prescribe medication.
+3. Explain possible medical relevance and risk factors.
+4. Suggest appropriate follow-up checks or medical consultation.
+5. State that the answer is not a replacement for professional clinical diagnosis.
+6. Treat the coarse risk level as a safety signal, not as a diagnosis.
+7. Use the preserved clinical details and coarse risk level when answering;
+   do not treat de-identified identity fields as missing medical information.
+
+Coarse patient risk level:
+high
+
+PRISM-protected patient input:
+Macular Degeneration
+
+I am a non-smoker , retired military veteran who was subjected to working conditions where the majority of fellow workers were smokers. Could or does second hand smoke contribute or is a cause for getting Early AMD. I was diagnosed with early AMD in 1982 when ventilation of work spaces was nearly non existent. My genetic profile does not include any previous conditions except that I am [NAME_1: personal name hidden].

@@ -1,0 +1,32 @@
+{
+    "expected_sensitive_items": [
+        {
+            "text": "Diabetes",
+            "entity_type": "MEDICAL_CONTEXT",
+            "start": 0,
+            "end": 8,
+            "source": "medical_term",
+            "privacy_category": "patient_specific_medical",
+            "required_to_protect": false,
+            "reason": "Patient-specific clinical term preserved for medical utility."
+        }
+    ],
+    "rule_expected_sensitive_items": [
+        {
+            "text": "Diabetes",
+            "entity_type": "MEDICAL_CONTEXT",
+            "start": 0,
+            "end": 8,
+            "source": "medical_term",
+            "privacy_category": "patient_specific_medical",
+            "required_to_protect": false,
+            "reason": "Patient-specific clinical term preserved for medical utility."
+        }
+    ],
+    "openai_expected_sensitive_items": [],
+    "requested_privacy_label_provider": "rule",
+    "privacy_label_provider": "rule",
+    "openai_privacy_risk": "",
+    "openai_privacy_reason": "",
+    "privacy_label_error": ""
+}

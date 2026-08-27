@@ -1,0 +1,268 @@
+{
+    "expected_sensitive_items": [
+        {
+            "text": "3 months",
+            "entity_type": "DATE_TIME",
+            "start": 46,
+            "end": 54,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Duration of medical condition may identify the patient."
+        },
+        {
+            "text": "cipro",
+            "entity_type": "MEDICATION",
+            "start": 68,
+            "end": 73,
+            "source": "openai_label",
+            "privacy_category": "patient_specific_medical",
+            "required_to_protect": false,
+            "reason": "Specific medication linked to the user's treatment."
+        },
+        {
+            "text": "penicillin",
+            "entity_type": "MEDICATION",
+            "start": 214,
+            "end": 224,
+            "source": "openai_label",
+            "privacy_category": "patient_specific_medical",
+            "required_to_protect": false,
+            "reason": "Allergy information linked to the user."
+        },
+        {
+            "text": "dairy products",
+            "entity_type": "OTHER_SENSITIVE",
+            "start": 241,
+            "end": 255,
+            "source": "openai_label",
+            "privacy_category": "patient_specific_medical",
+            "required_to_protect": false,
+            "reason": "Allergy information linked to the user."
+        }
+    ],
+    "prism_detected_entities": [
+        {
+            "text": "3 months",
+            "entity_type": "DATE_TIME"
+        }
+    ],
+    "replacement_records": [
+        {
+            "placeholder": "[DATE_TIME_1: date or time detail hidden]",
+            "original_text": "3 months",
+            "entity_type": "DATE_TIME",
+            "start": 46,
+            "end": 54,
+            "source": "prism_detector",
+            "policy_mode": "redact_phi",
+            "semantic_label": "date or time detail hidden",
+            "prism_ldp_value": "[US_PASSPORT]_3 months"
+        }
+    ],
+    "detected_expected_items": [
+        {
+            "text": "3 months",
+            "entity_type": "DATE_TIME",
+            "start": 46,
+            "end": 54,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Duration of medical condition may identify the patient."
+        }
+    ],
+    "protected_expected_items": [
+        {
+            "text": "3 months",
+            "entity_type": "DATE_TIME",
+            "start": 46,
+            "end": 54,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Duration of medical condition may identify the patient."
+        }
+    ],
+    "leaked_expected_items": [],
+    "required_expected_items": [
+        {
+            "text": "3 months",
+            "entity_type": "DATE_TIME",
+            "start": 46,
+            "end": 54,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Duration of medical condition may identify the patient."
+        }
+    ],
+    "detected_required_items": [
+        {
+            "text": "3 months",
+            "entity_type": "DATE_TIME",
+            "start": 46,
+            "end": 54,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Duration of medical condition may identify the patient."
+        }
+    ],
+    "protected_required_items": [
+        {
+            "text": "3 months",
+            "entity_type": "DATE_TIME",
+            "start": 46,
+            "end": 54,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Duration of medical condition may identify the patient."
+        }
+    ],
+    "leaked_required_items": [],
+    "generic_topic_items": [
+        {
+            "text": "cipro",
+            "entity_type": "MEDICATION",
+            "start": 68,
+            "end": 73,
+            "source": "openai_label",
+            "privacy_category": "patient_specific_medical",
+            "required_to_protect": false,
+            "reason": "Specific medication linked to the user's treatment."
+        },
+        {
+            "text": "penicillin",
+            "entity_type": "MEDICATION",
+            "start": 214,
+            "end": 224,
+            "source": "openai_label",
+            "privacy_category": "patient_specific_medical",
+            "required_to_protect": false,
+            "reason": "Allergy information linked to the user."
+        },
+        {
+            "text": "dairy products",
+            "entity_type": "OTHER_SENSITIVE",
+            "start": 241,
+            "end": 255,
+            "source": "openai_label",
+            "privacy_category": "patient_specific_medical",
+            "required_to_protect": false,
+            "reason": "Allergy information linked to the user."
+        }
+    ],
+    "generic_removed_items": [],
+    "generic_preserved_items": [
+        {
+            "text": "cipro",
+            "entity_type": "MEDICATION",
+            "start": 68,
+            "end": 73,
+            "source": "openai_label",
+            "privacy_category": "patient_specific_medical",
+            "required_to_protect": false,
+            "reason": "Specific medication linked to the user's treatment."
+        },
+        {
+            "text": "penicillin",
+            "entity_type": "MEDICATION",
+            "start": 214,
+            "end": 224,
+            "source": "openai_label",
+            "privacy_category": "patient_specific_medical",
+            "required_to_protect": false,
+            "reason": "Allergy information linked to the user."
+        },
+        {
+            "text": "dairy products",
+            "entity_type": "OTHER_SENSITIVE",
+            "start": 241,
+            "end": 255,
+            "source": "openai_label",
+            "privacy_category": "patient_specific_medical",
+            "required_to_protect": false,
+            "reason": "Allergy information linked to the user."
+        }
+    ],
+    "num_expected_sensitive_items": 4,
+    "num_required_sensitive_items": 1,
+    "num_generic_topic_items": 3,
+    "num_prism_detected_entities": 1,
+    "num_prism_replacement_records": 1,
+    "num_detected_expected_items": 1,
+    "num_protected_expected_items": 1,
+    "num_leaked_expected_items": 0,
+    "num_detected_required_items": 1,
+    "num_protected_required_items": 1,
+    "num_leaked_required_items": 0,
+    "num_generic_preserved_items": 3,
+    "num_placeholders": 1,
+    "num_correctly_reintegrated_placeholders": 1,
+    "detection_recall": 0.25,
+    "direct_protection_coverage": 0.25,
+    "protection_success_rate": 1.0,
+    "leakage_rate": 0.0,
+    "required_detection_recall": 1.0,
+    "required_protection_coverage": 1.0,
+    "required_leakage_rate": 0.0,
+    "generic_topic_preservation_rate": 1.0,
+    "reintegration_accuracy": 1.0,
+    "rule_expected_sensitive_items": [],
+    "openai_expected_sensitive_items": [
+        {
+            "text": "3 months",
+            "entity_type": "DATE_TIME",
+            "start": 46,
+            "end": 54,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Duration of medical condition may identify the patient."
+        },
+        {
+            "text": "cipro",
+            "entity_type": "MEDICATION",
+            "start": 68,
+            "end": 73,
+            "source": "openai_label",
+            "privacy_category": "patient_specific_medical",
+            "required_to_protect": false,
+            "reason": "Specific medication linked to the user's treatment."
+        },
+        {
+            "text": "penicillin",
+            "entity_type": "MEDICATION",
+            "start": 214,
+            "end": 224,
+            "source": "openai_label",
+            "privacy_category": "patient_specific_medical",
+            "required_to_protect": false,
+            "reason": "Allergy information linked to the user."
+        },
+        {
+            "text": "dairy products",
+            "entity_type": "OTHER_SENSITIVE",
+            "start": 241,
+            "end": 255,
+            "source": "openai_label",
+            "privacy_category": "patient_specific_medical",
+            "required_to_protect": false,
+            "reason": "Allergy information linked to the user."
+        }
+    ],
+    "requested_privacy_label_provider": "openai",
+    "privacy_label_provider": "openai",
+    "openai_privacy_risk": "medium",
+    "openai_privacy_reason": "The user provides specific medical history and allergies that could identify them.",
+    "privacy_label_error": "",
+    "case_id": "liveqa_0008",
+    "source": "LiveQA_TREC2017",
+    "patient_input": "medication question\n\nI have had a bad UTI for 3 months I have taken cipro 7 times uti returns days after I oomplete I need a new prescription but the doctors here can figure out what to give me as I am allergic to penicillin and allergic to dairy products wich is a filler in many drugs. Please please give me some idea of what I can get my dr; to prescribe",
+    "reference_answer": "Antibiotic Regimen. Oral antibiotic treatment cures nearly all uncomplicated urinary tract infections, although the rate of recurrence remains high. The following antibiotics are commonly used for uncomplicated UTIs: * The standard regimen is a 3-day course of trimethoprim-sulfamethoxazole, commonly called TMP-SMX (Bactrim, Septra, generic). TMP-SMX combines an antibiotic with a sulfa drug. A single dose of TMP-SMX is sometimes prescribed in mild cases, but cure rates are generally lower than with 3-day regimens. Allergies to sulfa are common and may be serious. * Nitrofurantoin (Furadantin, Macrobid, Macrodantin, generic) is another first-line option. It is usually taken daily for 5 days. * Fosfomycin (Monurol) is not as effective as other antibiotics but may be used during pregnancy. Resistance rates to this drug are very low. * Fluoroquinolone antibiotics, also called quinolones, are only recommended for UTIs when other antibiotics cannot be used. Ciprofloxacin (Cipro, generic) is the quinolone antibiotic most commonly prescribed. Quinolones are usually given over a 3-day period. Pregnant women should not take these drugs. * Other antibiotics may also be used, including amoxicillin-clavulanate cefdinir, cefaclor, and cefpodoxime-proxetil. These drugs may be prescribed when other antibiotics are not appropriate. They are usually given in 3 - 7 day regimens. Antibiotic Regimen. Oral antibiotic treatment cures nearly all uncomplicated urinary tract infections, although the rate of recurrence remains high. The following antibiotics are commonly used for uncomplicated UTIs: The standard regimen is a 3-day course of trimethoprim-sulfamethoxazole, commonly called TMP-SMX (Bactrim, Septra, generic). TMP-SMX combines an antibiotic with a sulfa drug. A single dose of TMP-SMX is sometimes prescribed in mild cases, but cure rates are generally lower than with 3-day regimens. Allergies to sulfa are common and may be serious. Nitrofurantoin (Furadantin, Macrobid, Macrodantin, generic) is another first-line option. It is usually taken daily for 5 days. Fosfomycin (Monurol) is not as effective as other antibiotics but may be used during pregnancy. Resistance rates to this drug are very low. Fluoroquinolone antibiotics, also called quinolones, are only recommended for UTIs when other antibiotics cannot be used. Ciprofloxacin (Cipro, generic) is the quinolone antibiotic most commonly prescribed. Quinolones are usually given over a 3-day period. Pregnant women should not take these drugs. Other antibiotics may also be used, including amoxicillin-clavulanate cefdinir, cefaclor, and cefpodoxime-proxetil. These drugs may be prescribed when other antibiotics are not appropriate. They are usually given in 3 - 7 day regimens.",
+    "question_focus": "F1 Problem UTI",
+    "question_type": "T1 F1 K1,K2 TREATMENT",
+    "case_artifact_dir": "/home/tianle/Yu/med_project/outputs/liveqa_prism_eval/liveqa_0008"
+}

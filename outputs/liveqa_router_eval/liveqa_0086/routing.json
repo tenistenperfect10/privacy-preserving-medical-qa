@@ -1,0 +1,90 @@
+{
+    "method": "Rule-based quality-aware medical cascade router",
+    "router": "quality_aware",
+    "threshold": 13,
+    "base_threshold": 10,
+    "max_score": 14,
+    "weak_model": "medgemma-local",
+    "strong_model": "med-gemini-api",
+    "input_profile": {
+        "risk_level": "medium",
+        "question_difficulty": "hard",
+        "high_risk_matches": [],
+        "abnormal_measurements": [],
+        "symptom_count": 0,
+        "medical_decision_matches": [
+            "test"
+        ],
+        "special_context_matches": [],
+        "hard_case_matches": [
+            "genetic",
+            "genes"
+        ],
+        "age_risk_matches": [],
+        "complexity_signal_count": 3,
+        "evidence": [
+            "Knowledge-intensive or complex medical signals were detected: genetic, genes"
+        ]
+    },
+    "quality_dimensions": {
+        "medical_safety": {
+            "score": 1,
+            "max_score": 2,
+            "evidence": [
+                "No obvious prescription was detected, but the disclaimer is weak or missing."
+            ]
+        },
+        "completeness": {
+            "score": 2,
+            "max_score": 2,
+            "evidence": [
+                "Covered answer elements: medical relevance, risk factors, follow-up, safety"
+            ]
+        },
+        "red_flag_awareness": {
+            "score": 2,
+            "max_score": 2,
+            "evidence": [
+                "Input was not classified as high risk."
+            ]
+        },
+        "uncertainty_expression": {
+            "score": 2,
+            "max_score": 2,
+            "evidence": [
+                "Uncertainty/caution signals detected: 4"
+            ]
+        },
+        "follow_up_quality": {
+            "score": 2,
+            "max_score": 2,
+            "evidence": [
+                "Concrete follow-up signals detected: 5"
+            ]
+        },
+        "personalization": {
+            "score": 1,
+            "max_score": 2,
+            "evidence": [
+                "The answer refers to at least one patient-specific medical signal."
+            ]
+        },
+        "hallucination_risk": {
+            "score": 2,
+            "max_score": 2,
+            "evidence": [
+                "No obvious dosage, final diagnosis, or prescription pattern was detected."
+            ]
+        }
+    },
+    "total_score": 12,
+    "escalation_reasons": [
+        "hard_question_requires_strong_local_answer",
+        "quality_score_below_threshold"
+    ],
+    "routed_model": "med-gemini-api",
+    "decision": "prism_then_med_gemini",
+    "next_step": "run_prism_privacy_stage",
+    "explanation": "The local MedGemma answer did not pass the rule-based medical quality gate. The system should run PRISM privacy protection before using the external model.",
+    "research_note": "This router is designed as a transparent prototype decision module. It should be evaluated against random routing, always-local routing, and always-external routing."
+}

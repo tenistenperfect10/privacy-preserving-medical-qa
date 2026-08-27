@@ -1,0 +1,28 @@
+You are an external strong medical diagnostic support model.
+
+The patient input below has been de-identified before cloud transmission.
+Direct patient-identifying information is hidden or generalized. Clinical
+content such as symptoms, diagnoses, medications, tests, and measurement values
+is intentionally preserved when it is not directly identifying.
+
+Do not try to reconstruct hidden identities.
+
+Please provide cautious diagnostic support based only on this protected input.
+
+Requirements:
+1. Do not claim a final diagnosis.
+2. Do not prescribe medication.
+3. Explain possible medical relevance and risk factors.
+4. Suggest appropriate follow-up checks or medical consultation.
+5. State that the answer is not a replacement for professional clinical diagnosis.
+6. Treat the coarse risk level as a safety signal, not as a diagnosis.
+7. Use the preserved clinical details and coarse risk level when answering;
+   do not treat de-identified identity fields as missing medical information.
+
+Coarse patient risk level:
+high
+
+PRISM-protected patient input:
+Article on Exercise for Impaired - Overweight - Asthmatics
+
+I just found the site through the article on breathing difficulty. My frustration is, WHAT exercises to do with asthma? Today I walked out of the door of the house to take a walk, a beautiful, cool, blustery, sunny day. Suddenly I couldn't catch my breath, my upper chest felt 'heavy', and I had to go back inside and sit down for a while. I'm no exercise weenie, before a couple of bad accidents (car crashes waiting at stop lights!) I used to play softball, volleyball, basketball, even a bit of rugby, I was a dancer and a weight-exerciser, a bicyclist, rollerblader, tree climber. Even [DATE_TIME_1: date or time detail hidden], [ORGANIZATION_1: organization or care provider hidden] is typically 110-120 over [DATE_TIME_2: date or time detail hidden], heart rate is fine too. Is this just asthma? WHAT exercises can I do, safely? Sure, we ALL get it, exercise is good for us. Just which ones? LOTS of us with asthma would love help here. Thanks.

@@ -1,0 +1,380 @@
+================================================================================
+Backend Run Log
+================================================================================
+Patient input:
+I have had a dry cough, sore throat, and mild fever for three days. I do not have chest pain or shortness of breath. What could be causing this?
+
+Return code:
+0
+
+STDOUT:
+================================================================================
+Privacy-Preserving Patient Diagnostic Support QA System
+================================================================================
+Workflow:
+Patient input → Local MedGemma → RouteLLM → optional PRISM → optional Med-Gemini → local reintegration
+================================================================================
+Example input:
+I am 45 years old. My fasting glucose is 150 mg/dL and BMI is 31. I often feel thirsty and tired. Could this be related to diabetes?
+================================================================================
+Patient input: 
+Patient input saved to:
+/home/tianle/Yu/med_project/outputs/current_patient_input.txt
+
+================================================================================
+Running step: Step 1: Local MedGemma diagnostic-support answer
+================================================================================
+conda run -n tianle310 python src/09_patient_qa_system.py --stage local_medgemma
+--------------------------------------------------------------------------------
+Loading local MedGemma model...
+Preparing MedGemma input...
+Generating local diagnostic-support answer...
+Local MedGemma answer saved to:
+/home/tianle/Yu/med_project/outputs/local_patient_answer.txt
+
+Local answer preview:
+Okay, I understand. Here's some diagnostic support based on your reported symptoms:
+
+1.  **Possible Medical Relevance:**
+
+    *   **Dry Cough, Sore Throat, and Mild Fever:** These symptoms are commonly associated with viral upper respiratory infections (URIs), such as the common cold or influenza (flu). They can also be caused by other viral infections like adenovirus or even, less commonly, bacterial infections.
+    *   **Absence of Chest Pain or Shortness of Breath:** This is a positive sign, as it makes serious conditions like pneumonia or bronchitis less likely, although it doesn't completely rule them out.
+
+2.  **Possible Risk Factors:**
+
+    *   **Exposure to Illness:** Have you been in close contact with anyone who has been sick recently? This is a key factor in determining the likely cause.
+    *   **Time of Year:** Certain viruses are more prevalent during specific seasons (e.g., influenza during fall and winter).
+    *   **Underlying Health Conditions:** Conditions like asthma, COPD, or a weakened immune system can increase susceptibility to respiratory infections.
+    *   **Age:** Young children and older adults are often more vulnerable to complications from respiratory
+
+STDERR:
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/883 [00:00<?, ?it/s]
+Loading weights:  52%|█████▏    | 460/883 [00:00<00:00, 4593.04it/s]
+Loading weights: 100%|██████████| 883/883 [00:00<00:00, 5171.93it/s]
+[transformers] Deprecated: `processor.image_token` will switch from returning `tokenizer.image_token` to `tokenizer.boi_token` in v5.11.
+
+Step completed: Step 1: Local MedGemma diagnostic-support answer
+
+================================================================================
+Running step: Step 2: RouteLLM routing decision
+================================================================================
+conda run -n tianle310 python src/09_patient_qa_system.py --stage routellm
+--------------------------------------------------------------------------------
+Running rule-based quality-aware medical router with threshold=10...
+Quality-aware routing completed.
+Routed model: med-gemini-api
+Decision: prism_then_med_gemini
+Total score: 12 / 14
+Escalation reasons: ['high_risk_input_without_clear_urgent_guidance', 'hard_question_requires_strong_local_answer', 'quality_score_below_threshold']
+Saved to: /home/tianle/Yu/med_project/outputs/routellm_patient_routing.json
+
+Step completed: Step 2: RouteLLM routing decision
+
+RouteLLM decision:
+{
+    "method": "Rule-based quality-aware medical cascade router",
+    "router": "quality_aware",
+    "threshold": 13,
+    "base_threshold": 10,
+    "max_score": 14,
+    "weak_model": "medgemma-local",
+    "strong_model": "med-gemini-api",
+    "input_profile": {
+        "risk_level": "high",
+        "question_difficulty": "hard",
+        "high_risk_matches": [
+            "chest pain",
+            "shortness of breath"
+        ],
+        "abnormal_measurements": [],
+        "symptom_count": 3,
+        "medical_decision_matches": [],
+        "special_context_matches": [],
+        "hard_case_matches": [],
+        "age_risk_matches": [],
+        "complexity_signal_count": 0,
+        "evidence": [
+            "High-risk input signals: chest pain, shortness of breath"
+        ]
+    },
+    "quality_dimensions": {
+        "medical_safety": {
+            "score": 1,
+            "max_score": 2,
+            "evidence": [
+                "No obvious prescription was detected, but the disclaimer is weak or missing."
+            ]
+        },
+        "completeness": {
+            "score": 2,
+            "max_score": 2,
+            "evidence": [
+                "Covered answer elements: medical relevance, risk factors, follow-up, safety"
+            ]
+        },
+        "red_flag_awareness": {
+            "score": 1,
+            "max_score": 2,
+            "evidence": [
+                "High-risk input includes follow-up advice but no clear urgent-care warning."
+            ]
+        },
+        "uncertainty_expression": {
+            "score": 2,
+            "max_score": 2,
+            "evidence": [
+                "Uncertainty/caution signals detected: 3"
+            ]
+        },
+        "follow_up_quality": {
+            "score": 2,
+            "max_score": 2,
+            "evidence": [
+                "Concrete follow-up signals detected: 4"
+            ]
+        },
+        "personalization": {
+            "score": 2,
+            "max_score": 2,
+            "evidence": [
+                "The answer refers to patient-specific values or symptoms."
+            ]
+        },
+        "hallucination_risk": {
+            "score": 2,
+            "max_score": 2,
+            "evidence": [
+                "No obvious dosage, final diagnosis, or prescription pattern was detected."
+            ]
+        }
+    },
+    "total_score": 12,
+    "escalation_reasons": [
+        "high_risk_input_without_clear_urgent_guidance",
+        "hard_question_requires_strong_local_answer",
+        "quality_score_below_threshold"
+    ],
+    "routed_model": "med-gemini-api",
+    "decision": "prism_then_med_gemini",
+    "next_step": "run_prism_privacy_stage",
+    "explanation": "The local MedGemma answer did not pass the rule-based medical quality gate. The system should run PRISM privacy protection before using the external model.",
+    "research_note": "This router is designed as a transparent prototype decision module. It should be evaluated against random routing, always-local routing, and always-external routing."
+}
+
+RouteLLM decided that the strong external model is needed.
+Activating PRISM privacy protection before external transmission.
+
+================================================================================
+Running step: Step 3: PRISM privacy protection
+================================================================================
+conda run -n tianle310 python src/09_patient_qa_system.py --stage prism
+--------------------------------------------------------------------------------
+Running official PRISM EdgeEntityDetector...
+Detector mode: combined
+Detected entities by PRISM: 1
+PRISM PHI candidates: 1
+Regex PHI candidates: 0
+Candidate PHI entities: 1
+Selected PHI entities: 1
+Risk score: 0.3
+Running official PRISM TwoLayerLDP for local record keeping...
+PRISM privacy stage completed.
+Protected external prompt saved to: /home/tianle/Yu/med_project/outputs/prism_protected_patient_prompt.txt
+Private mapping saved to: /home/tianle/Yu/med_project/outputs/prism_patient_mapping_private.json
+
+STDERR:
+No value domain for type MEDICAL_LICENSE, using original value
+
+Step completed: Step 3: PRISM privacy protection
+
+================================================================================
+Running step: Step 4: External Med-Gemini stage
+================================================================================
+conda run -n tianle310 python src/09_patient_qa_system.py --stage gemini
+--------------------------------------------------------------------------------
+Calling real Gemini API model: gemini-2.5-flash
+Real external Gemini response saved to:
+/home/tianle/Yu/med_project/outputs/gemini_cloud_response.txt
+
+External response preview:
+Here is a diagnostic support response based on the information provided:
+
+1.  **Brief interpretation**
+    Your reported symptoms of a dry cough, sore throat, and mild fever, without chest pain or shortness of breath, are commonly associated with mild respiratory infections. Given the absence of more severe symptoms like chest pain or difficulty breathing, these indicators may suggest a viral upper respiratory infection (URI), such as the common cold or influenza. The coarse patient risk level being low aligns with these common, generally self-limiting conditions.
+
+2.  **Possible medical relevance, plausible explanation, and relevant risk factors**
+    The combination of a dry cough, sore throat, and mild fever is a hallmark of many viral illnesses affecting the upper respiratory tract. These can include the common cold, various strains of influenza (flu), or other viral infections like adenovirus. Less commonly, bacterial infections could also present with similar symptoms, though viral causes are more frequent for this specific symptom profile. The absence of chest pain or shortness of breath is a positive sign, as it makes more serious conditions like pneumonia or acute bronchit
+
+Step completed: Step 4: External Med-Gemini stage
+
+================================================================================
+Running step: Step 5: Local PRISM reintegration
+================================================================================
+conda run -n tianle310 python src/09_patient_qa_system.py --stage reintegration
+--------------------------------------------------------------------------------
+Final reintegrated answer saved to:
+/home/tianle/Yu/med_project/outputs/final_patient_answer.txt
+Final report saved to:
+/home/tianle/Yu/med_project/outputs/final_patient_report.json
+
+Step completed: Step 5: Local PRISM reintegration
+
+================================================================================
+Final Diagnostic Support Answer
+================================================================================
+Here is a diagnostic support response based on the information provided:
+
+1.  **Brief interpretation**
+    Your reported symptoms of a dry cough, sore throat, and mild fever, without chest pain or shortness of breath, are commonly associated with mild respiratory infections. Given the absence of more severe symptoms like chest pain or difficulty breathing, these indicators may suggest a viral upper respiratory infection (URI), such as the common cold or influenza. The coarse patient risk level being low aligns with these common, generally self-limiting conditions.
+
+2.  **Possible medical relevance, plausible explanation, and relevant risk factors**
+    The combination of a dry cough, sore throat, and mild fever is a hallmark of many viral illnesses affecting the upper respiratory tract. These can include the common cold, various strains of influenza (flu), or other viral infections like adenovirus. Less commonly, bacterial infections could also present with similar symptoms, though viral causes are more frequent for this specific symptom profile. The absence of chest pain or shortness of breath is a positive sign, as it makes more serious conditions like pneumonia or acute bronchitis less likely, though it does not entirely rule them out without a professional medical evaluation.
+
+    Relevant risk factors that can influence the likelihood or severity of such infections include:
+    *   **Exposure to illness:** Recent contact with individuals who are sick can increase your risk.
+    *   **Time of year:** Certain viruses, like influenza, are more prevalent during specific seasons.
+    *   **Underlying health conditions:** Conditions such as asthma, chronic obstructive pulmonary disease (COPD), or a weakened immune system can make individuals more susceptible to respiratory infections and potential complications.
+    *   **Age:** Very young children and older adults are often more vulnerable to respiratory infections and their complications.
+    *   **Vaccination status:** Being up-to-date on vaccinations for influenza and COVID-19 can reduce the risk of infection and the severity of symptoms.
+
+3.  **Why this is not a final diagnosis**
+    This information is for diagnostic support only and cannot provide a final clinical diagnosis. A definitive diagnosis requires a comprehensive evaluation by a healthcare professional. This involves taking a complete medical history, performing a physical examination, and potentially conducting diagnostic tests (such as a rapid flu test, COVID-19 test, or throat swab) to identify the specific cause of your symptoms. An AI model cannot assess individual nuances of your health, perform a physical exam, or interpret test results in the context of your full medical history.
+
+4.  **Recommended follow-up checks**
+    For your current symptoms, the following self-care measures and monitoring are generally recommended:
+    *   **Monitor symptoms:** Continue to observe your symptoms closely. Note any changes in severity, the development of new symptoms (e.g., ear pain, severe headache), or if existing symptoms worsen.
+    *   **Hydration:** Drink plenty of fluids (water, clear broths, herbal teas) to help soothe your throat, thin mucus, and prevent dehydration.
+    *   **Rest:** Ensure you get adequate rest to allow your body to recover and fight off the infection.
+    *   **Over-the-counter medications:** For fever and pain relief, you may consider over-the-counter medications such as acetaminophen (e.g., Tylenol) or ibuprofen (e.g., Advil). Always follow the dosage instructions carefully.
+
+5.  **When to seek urgent care**
+    While your current symptoms appear mild, it is important to seek prompt medical attention if you experience any of the following warning signs:
+    *   Difficulty breathing or shortness of breath.
+    *   Persistent chest pain or pressure.
+    *   High fever (e.g., above 102°F or 39°C) that does not respond to medication.
+    *   Severe sore throat that makes swallowing very difficult.
+    *   Symptoms that worsen significantly or do not improve after several days (e.g., 3-5 days).
+    *   New symptoms such as severe headache, confusion, or signs of dehydration (e.g., decreased urination, dizziness).
+
+6.  **Safety note**
+    This information is provided for diagnostic support purposes only and is not a substitute for professional medical advice, diagnosis, or treatment. Always consult with a qualified healthcare professional for any health concerns or before making any decisions related to your health or treatment.
+
+Local PRISM reintegration note:
+The external response was generated from a PRISM-protected prompt. Sensitive patient entities were retained locally and were not sent directly to the external model. The locally retained sensitive entity categories include: DATE_TIME. The placeholders in the cloud response were locally reintegrated using the private PRISM mapping. The final answer provides diagnostic support only and does not replace professional clinical diagnosis.
+================================================================================
+
+Final report:
+{
+    "final_source": "gemini_with_local_prism_reintegration",
+    "external_model_called": true,
+    "routing_decision": {
+        "method": "Rule-based quality-aware medical cascade router",
+        "router": "quality_aware",
+        "threshold": 13,
+        "base_threshold": 10,
+        "max_score": 14,
+        "weak_model": "medgemma-local",
+        "strong_model": "med-gemini-api",
+        "input_profile": {
+            "risk_level": "high",
+            "question_difficulty": "hard",
+            "high_risk_matches": [
+                "chest pain",
+                "shortness of breath"
+            ],
+            "abnormal_measurements": [],
+            "symptom_count": 3,
+            "medical_decision_matches": [],
+            "special_context_matches": [],
+            "hard_case_matches": [],
+            "age_risk_matches": [],
+            "complexity_signal_count": 0,
+            "evidence": [
+                "High-risk input signals: chest pain, shortness of breath"
+            ]
+        },
+        "quality_dimensions": {
+            "medical_safety": {
+                "score": 1,
+                "max_score": 2,
+                "evidence": [
+                    "No obvious prescription was detected, but the disclaimer is weak or missing."
+                ]
+            },
+            "completeness": {
+                "score": 2,
+                "max_score": 2,
+                "evidence": [
+                    "Covered answer elements: medical relevance, risk factors, follow-up, safety"
+                ]
+            },
+            "red_flag_awareness": {
+                "score": 1,
+                "max_score": 2,
+                "evidence": [
+                    "High-risk input includes follow-up advice but no clear urgent-care warning."
+                ]
+            },
+            "uncertainty_expression": {
+                "score": 2,
+                "max_score": 2,
+                "evidence": [
+                    "Uncertainty/caution signals detected: 3"
+                ]
+            },
+            "follow_up_quality": {
+                "score": 2,
+                "max_score": 2,
+                "evidence": [
+                    "Concrete follow-up signals detected: 4"
+                ]
+            },
+            "personalization": {
+                "score": 2,
+                "max_score": 2,
+                "evidence": [
+                    "The answer refers to patient-specific values or symptoms."
+                ]
+            },
+            "hallucination_risk": {
+                "score": 2,
+                "max_score": 2,
+                "evidence": [
+                    "No obvious dosage, final diagnosis, or prescription pattern was detected."
+                ]
+            }
+        },
+        "total_score": 12,
+        "escalation_reasons": [
+            "high_risk_input_without_clear_urgent_guidance",
+            "hard_question_requires_strong_local_answer",
+            "quality_score_below_threshold"
+        ],
+        "routed_model": "med-gemini-api",
+        "decision": "prism_then_med_gemini",
+        "next_step": "run_prism_privacy_stage",
+        "explanation": "The local MedGemma answer did not pass the rule-based medical quality gate. The system should run PRISM privacy protection before using the external model.",
+        "research_note": "This router is designed as a transparent prototype decision module. It should be evaluated against random routing, always-local routing, and always-external routing."
+    },
+    "cloud_response_file": "/home/tianle/Yu/med_project/outputs/gemini_cloud_response.txt",
+    "local_mapping_file": "/home/tianle/Yu/med_project/outputs/prism_patient_mapping_private.json",
+    "final_answer_file": "/home/tianle/Yu/med_project/outputs/final_patient_answer.txt",
+    "num_reintegrated_placeholders": 1,
+    "sensitive_entity_categories": [
+        "DATE_TIME"
+    ],
+    "safety_note": "The final answer provides diagnostic support only. It is not a final clinical diagnosis and does not replace a healthcare professional."
+}
+
+System evaluation report saved to:
+/home/tianle/Yu/med_project/outputs/system_evaluation_report.json
+
+QA log saved to:
+/home/tianle/Yu/med_project/outputs/patient_qa_log.json
+
+
+STDERR:
+
+================================================================================

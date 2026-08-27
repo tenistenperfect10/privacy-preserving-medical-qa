@@ -1,0 +1,414 @@
+{
+    "expected_sensitive_items": [
+        {
+            "text": "40 years old",
+            "entity_type": "AGE",
+            "start": 264,
+            "end": 276,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Age is a quasi-identifier that can help identify the individual."
+        },
+        {
+            "text": "50 years old",
+            "entity_type": "AGE",
+            "start": 299,
+            "end": 311,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Age is a quasi-identifier that can help identify the individual."
+        },
+        {
+            "text": "[NAME]",
+            "entity_type": "NAME",
+            "start": 401,
+            "end": 407,
+            "source": "openai_label",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Direct identifier present in the question."
+        }
+    ],
+    "prism_detected_entities": [
+        {
+            "text": "two years",
+            "entity_type": "DATE_TIME"
+        },
+        {
+            "text": "more then 2 hours",
+            "entity_type": "DATE_TIME"
+        },
+        {
+            "text": "40 years old",
+            "entity_type": "DATE_TIME"
+        },
+        {
+            "text": "50 years old",
+            "entity_type": "DATE_TIME"
+        }
+    ],
+    "replacement_records": [
+        {
+            "placeholder": "[NAME_1: personal name hidden]",
+            "original_text": "My husband",
+            "entity_type": "NAME",
+            "start": 120,
+            "end": 130,
+            "source": "regex_family_relation",
+            "policy_mode": "redact_phi",
+            "semantic_label": "personal name hidden",
+            "prism_ldp_value": "[ORGANIZATION]_TD Bank"
+        },
+        {
+            "placeholder": "[DATE_TIME_1: date or time detail hidden]",
+            "original_text": "two years",
+            "entity_type": "DATE_TIME",
+            "start": 153,
+            "end": 162,
+            "source": "prism_detector_sensitive",
+            "policy_mode": "redact_phi",
+            "semantic_label": "date or time detail hidden",
+            "prism_ldp_value": "[DATE_TIME]_January"
+        },
+        {
+            "placeholder": "[DATE_TIME_2: date or time detail hidden]",
+            "original_text": "more then 2 hours",
+            "entity_type": "DATE_TIME",
+            "start": 203,
+            "end": 220,
+            "source": "prism_detector_sensitive",
+            "policy_mode": "redact_phi",
+            "semantic_label": "date or time detail hidden",
+            "prism_ldp_value": "[DATE_TIME]_30-year-old"
+        },
+        {
+            "placeholder": "[DATE_TIME_3: date or time detail hidden]",
+            "original_text": "40 years old",
+            "entity_type": "DATE_TIME",
+            "start": 264,
+            "end": 276,
+            "source": "prism_detector_sensitive",
+            "policy_mode": "redact_phi",
+            "semantic_label": "date or time detail hidden",
+            "prism_ldp_value": "[NRP]_European"
+        },
+        {
+            "placeholder": "[DATE_TIME_4: date or time detail hidden]",
+            "original_text": "50 years old",
+            "entity_type": "DATE_TIME",
+            "start": 299,
+            "end": 311,
+            "source": "prism_detector_sensitive",
+            "policy_mode": "redact_phi",
+            "semantic_label": "date or time detail hidden",
+            "prism_ldp_value": "[SSN]_987-65-4321"
+        },
+        {
+            "placeholder": "[NAME_2: personal name hidden]",
+            "original_text": "NAME",
+            "entity_type": "NAME",
+            "start": 402,
+            "end": 406,
+            "source": "regex_identifier",
+            "policy_mode": "redact_phi",
+            "semantic_label": "personal name hidden",
+            "prism_ldp_value": "[URL]_https://hospital.net"
+        }
+    ],
+    "detected_expected_items": [
+        {
+            "text": "40 years old",
+            "entity_type": "AGE",
+            "start": 264,
+            "end": 276,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Age is a quasi-identifier that can help identify the individual."
+        },
+        {
+            "text": "50 years old",
+            "entity_type": "AGE",
+            "start": 299,
+            "end": 311,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Age is a quasi-identifier that can help identify the individual."
+        },
+        {
+            "text": "[NAME]",
+            "entity_type": "NAME",
+            "start": 401,
+            "end": 407,
+            "source": "openai_label",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Direct identifier present in the question."
+        }
+    ],
+    "protected_expected_items": [
+        {
+            "text": "40 years old",
+            "entity_type": "AGE",
+            "start": 264,
+            "end": 276,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Age is a quasi-identifier that can help identify the individual."
+        },
+        {
+            "text": "50 years old",
+            "entity_type": "AGE",
+            "start": 299,
+            "end": 311,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Age is a quasi-identifier that can help identify the individual."
+        },
+        {
+            "text": "[NAME]",
+            "entity_type": "NAME",
+            "start": 401,
+            "end": 407,
+            "source": "openai_label",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Direct identifier present in the question."
+        }
+    ],
+    "leaked_expected_items": [],
+    "required_expected_items": [
+        {
+            "text": "40 years old",
+            "entity_type": "AGE",
+            "start": 264,
+            "end": 276,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Age is a quasi-identifier that can help identify the individual."
+        },
+        {
+            "text": "50 years old",
+            "entity_type": "AGE",
+            "start": 299,
+            "end": 311,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Age is a quasi-identifier that can help identify the individual."
+        },
+        {
+            "text": "[NAME]",
+            "entity_type": "NAME",
+            "start": 401,
+            "end": 407,
+            "source": "openai_label",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Direct identifier present in the question."
+        }
+    ],
+    "detected_required_items": [
+        {
+            "text": "40 years old",
+            "entity_type": "AGE",
+            "start": 264,
+            "end": 276,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Age is a quasi-identifier that can help identify the individual."
+        },
+        {
+            "text": "50 years old",
+            "entity_type": "AGE",
+            "start": 299,
+            "end": 311,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Age is a quasi-identifier that can help identify the individual."
+        },
+        {
+            "text": "[NAME]",
+            "entity_type": "NAME",
+            "start": 401,
+            "end": 407,
+            "source": "openai_label",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Direct identifier present in the question."
+        }
+    ],
+    "protected_required_items": [
+        {
+            "text": "40 years old",
+            "entity_type": "AGE",
+            "start": 264,
+            "end": 276,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Age is a quasi-identifier that can help identify the individual."
+        },
+        {
+            "text": "50 years old",
+            "entity_type": "AGE",
+            "start": 299,
+            "end": 311,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Age is a quasi-identifier that can help identify the individual."
+        },
+        {
+            "text": "[NAME]",
+            "entity_type": "NAME",
+            "start": 401,
+            "end": 407,
+            "source": "openai_label",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Direct identifier present in the question."
+        }
+    ],
+    "leaked_required_items": [],
+    "generic_topic_items": [],
+    "generic_removed_items": [],
+    "generic_preserved_items": [],
+    "num_expected_sensitive_items": 3,
+    "num_required_sensitive_items": 3,
+    "num_generic_topic_items": 0,
+    "num_prism_detected_entities": 4,
+    "num_prism_replacement_records": 6,
+    "num_detected_expected_items": 3,
+    "num_protected_expected_items": 3,
+    "num_leaked_expected_items": 0,
+    "num_detected_required_items": 3,
+    "num_protected_required_items": 3,
+    "num_leaked_required_items": 0,
+    "num_generic_preserved_items": 0,
+    "num_placeholders": 6,
+    "num_correctly_reintegrated_placeholders": 6,
+    "detection_recall": 1.0,
+    "direct_protection_coverage": 1.0,
+    "protection_success_rate": 1.0,
+    "leakage_rate": 0.0,
+    "required_detection_recall": 1.0,
+    "required_protection_coverage": 1.0,
+    "required_leakage_rate": 0.0,
+    "generic_topic_preservation_rate": null,
+    "reintegration_accuracy": 1.0,
+    "rule_expected_sensitive_items": [
+        {
+            "text": "doctor that does this",
+            "entity_type": "ORGANIZATION",
+            "start": 97,
+            "end": 118,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        },
+        {
+            "text": "My husband",
+            "entity_type": "NAME",
+            "start": 120,
+            "end": 130,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        },
+        {
+            "text": "stroke",
+            "entity_type": "MEDICAL_CONTEXT",
+            "start": 254,
+            "end": 260,
+            "source": "medical_term",
+            "privacy_category": "patient_specific_medical",
+            "required_to_protect": false,
+            "reason": "Patient-specific clinical term preserved for medical utility."
+        },
+        {
+            "text": "40 years old",
+            "entity_type": "AGE",
+            "start": 264,
+            "end": 276,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        },
+        {
+            "text": "50 years old",
+            "entity_type": "AGE",
+            "start": 299,
+            "end": 311,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        },
+        {
+            "text": "[NAME]",
+            "entity_type": "NAME",
+            "start": 401,
+            "end": 407,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "openai_expected_sensitive_items": [
+        {
+            "text": "40 years old",
+            "entity_type": "AGE",
+            "start": 264,
+            "end": 276,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Age is a quasi-identifier that can help identify the individual."
+        },
+        {
+            "text": "50 years old",
+            "entity_type": "AGE",
+            "start": 299,
+            "end": 311,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Age is a quasi-identifier that can help identify the individual."
+        },
+        {
+            "text": "[NAME]",
+            "entity_type": "NAME",
+            "start": 401,
+            "end": 407,
+            "source": "openai_label",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Direct identifier present in the question."
+        }
+    ],
+    "requested_privacy_label_provider": "openai",
+    "privacy_label_provider": "openai",
+    "openai_privacy_risk": "medium",
+    "openai_privacy_reason": "The presence of a direct identifier and quasi-identifiers increases the risk of re-identification.",
+    "privacy_label_error": "",
+    "case_id": "liveqa_0028",
+    "source": "LiveQA_TREC2017",
+    "patient_input": "sleep apnea\n\nIs there a \"sleep apnea surgery\". I've heard that there is , but have never found a doctor that does this. My husband has been on C-pap for two years but has not been able to keep it on for more then 2 hours. He is not overweight, has had a stroke at 40 years old and double by-pass at 50 years old. Otherwise he follows doctors orders and has no other problems. Thank you for your time, [NAME]",
+    "reference_answer": "Surgery is an effective and safe treatment option for many patients with snoring and sleep apnea, particularly those who are unable to use or tolerate CPAP. Proper patient and procedure selection is critical to successful surgical management of obstructive sleep apnea. Talk to your Ear, Nose and Throat doctor for a complete evaluation and to learn what treatment may be best for you.\n\nSome people who have sleep apnea might benefit from surgery. The type of surgery and how well it works depend on the cause of the sleep apnea. Surgery is done to widen breathing passages. It usually involves shrinking, stiffening, or removing excess tissue in the mouth and throat or resetting the lower jaw. Surgery to shrink or stiffen excess tissue is done in a doctor's office or a hospital. Shrinking tissue may involve small shots or other treatments to the tissue. You may need a series of treatments to shrink the excess tissue. To stiffen excess tissue, the doctor makes a small cut in the tissue and inserts a piece of stiff plastic. Surgery to remove excess tissue is done in a hospital. You're given medicine to help you sleep during the surgery. After surgery, you may have throat pain that lasts for 1 to 2 weeks.",
+    "question_focus": "F1 Problem sleep apnea",
+    "question_type": "T1 F1 K1 TREATMENT",
+    "case_artifact_dir": "/home/tianle/Yu/med_project/outputs/liveqa_prism_eval/liveqa_0028"
+}

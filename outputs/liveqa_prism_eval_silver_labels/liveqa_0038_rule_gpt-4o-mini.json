@@ -1,0 +1,52 @@
+{
+    "expected_sensitive_items": [
+        {
+            "text": "APS",
+            "entity_type": "LOCATION",
+            "start": 378,
+            "end": 381,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        },
+        {
+            "text": "58 year old",
+            "entity_type": "AGE",
+            "start": 405,
+            "end": 416,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "rule_expected_sensitive_items": [
+        {
+            "text": "APS",
+            "entity_type": "LOCATION",
+            "start": 378,
+            "end": 381,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        },
+        {
+            "text": "58 year old",
+            "entity_type": "AGE",
+            "start": 405,
+            "end": 416,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "openai_expected_sensitive_items": [],
+    "requested_privacy_label_provider": "rule",
+    "privacy_label_provider": "rule",
+    "openai_privacy_risk": "",
+    "openai_privacy_reason": "",
+    "privacy_label_error": ""
+}

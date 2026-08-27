@@ -1,0 +1,103 @@
+{
+    "method": "PRISM-assisted PHI de-identification with clinical content preservation",
+    "detector_mode": "prism_only",
+    "input_file": "/home/tianle/Yu/med_project/outputs/current_patient_input.txt",
+    "risk_score": 1.2,
+    "privacy_context_score": 1.0,
+    "num_detected_entities_by_prism": 4,
+    "num_prism_phi_candidates": 4,
+    "num_regex_phi_candidates": 4,
+    "num_candidate_phi_entities": 4,
+    "num_redacted_phi_entities": 4,
+    "num_preserved_clinical_entities": 0,
+    "risk_level": "high",
+    "candidate_sources": {
+        "prism_detector_sensitive": 4
+    },
+    "detection_result": {
+        "prompt": "sleep apnea\n\nIs there a \"sleep apnea surgery\". I've heard that there is , but have never found a doctor that does this. My husband has been on C-pap for two years but has not been able to keep it on for more then 2 hours. He is not overweight, has had a stroke at 40 years old and double by-pass at 50 years old. Otherwise he follows doctors orders and has no other problems. Thank you for your time, [NAME]",
+        "entities": [
+            [
+                "DATE_TIME",
+                153,
+                162,
+                "two years"
+            ],
+            [
+                "DATE_TIME",
+                203,
+                220,
+                "more then 2 hours"
+            ],
+            [
+                "DATE_TIME",
+                264,
+                276,
+                "40 years old"
+            ],
+            [
+                "DATE_TIME",
+                299,
+                311,
+                "50 years old"
+            ]
+        ],
+        "risk_score": 1.2,
+        "privacy_context_score": 1.0,
+        "sensitivity_labels": [
+            1,
+            1,
+            1,
+            1
+        ],
+        "needs_protection": true,
+        "has_personal_context": true,
+        "protected_entities": [
+            [
+                "DATE_TIME",
+                153,
+                162,
+                "two years"
+            ],
+            [
+                "DATE_TIME",
+                203,
+                220,
+                "more then 2 hours"
+            ],
+            [
+                "DATE_TIME",
+                264,
+                276,
+                "40 years old"
+            ],
+            [
+                "DATE_TIME",
+                299,
+                311,
+                "50 years old"
+            ]
+        ],
+        "factual_entities": []
+    },
+    "phi_focused_deidentification_used": true,
+    "placeholder_protection_policy": {
+        "direct_identifiers": "exact value replaced with opaque placeholder",
+        "age": "exact age replaced by age group",
+        "dates_locations_contacts_ids": "redacted or generalized before cloud transmission",
+        "clinical_terms": "symptoms, diagnoses, medications, tests, and measurements are preserved unless directly identifying",
+        "risk_level": "coarse local classification included; exact risk score is not transmitted"
+    },
+    "clinical_content_preservation": {
+        "preserved_clinical_entities": [],
+        "protected_prompt_contains": [
+            "age group",
+            "clinical symptoms",
+            "diagnoses",
+            "medications",
+            "tests and measurements",
+            "risk level"
+        ]
+    },
+    "cloud_transmission_strategy": "phi_placeholders_with_preserved_clinical_context"
+}

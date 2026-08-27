@@ -1,0 +1,31 @@
+{
+    "method": "PRISM-assisted PHI placeholder mapping with preserved clinical content",
+    "epsilon_total": 2.0,
+    "alpha": 0.5,
+    "replacement_records": [
+        {
+            "placeholder": "[DATE_TIME_1: date or time detail hidden]",
+            "original_text": "a toddler 22 months",
+            "entity_type": "DATE_TIME",
+            "start": 26,
+            "end": 45,
+            "source": "prism_detector",
+            "policy_mode": "redact_phi",
+            "semantic_label": "date or time detail hidden",
+            "prism_ldp_value": "[PHONE_NUMBER]_555-555-5555"
+        },
+        {
+            "placeholder": "[ORGANIZATION_1: organization or care provider hidden]",
+            "original_text": "Does",
+            "entity_type": "ORGANIZATION",
+            "start": 492,
+            "end": 496,
+            "source": "regex_identifier",
+            "policy_mode": "redact_phi",
+            "semantic_label": "organization or care provider hidden",
+            "prism_ldp_value": "[ORGANIZATION]_Chase Bank"
+        }
+    ],
+    "preserved_clinical_entities": [],
+    "privacy_note": "This file contains original sensitive patient entities, PRISM LDP values, and local placeholders. The external prompt redacts identity-bearing PHI while preserving clinical content needed for diagnostic support; this mapping file must remain local and must not be sent to external cloud models."
+}

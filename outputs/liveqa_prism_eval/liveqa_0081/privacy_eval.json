@@ -1,0 +1,202 @@
+{
+    "expected_sensitive_items": [
+        {
+            "text": "thyroid tumor greater than 1 cm",
+            "entity_type": "MEDICAL_CONDITION",
+            "start": 75,
+            "end": 106,
+            "source": "openai_label",
+            "privacy_category": "patient_specific_medical",
+            "required_to_protect": false,
+            "reason": "Patient-specific medical condition mentioned"
+        },
+        {
+            "text": "endocrinologist",
+            "entity_type": "ORGANIZATION",
+            "start": 226,
+            "end": 241,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Identifies a healthcare provider associated with the patient"
+        }
+    ],
+    "prism_detected_entities": [
+        {
+            "text": "CVID",
+            "entity_type": "ORGANIZATION"
+        },
+        {
+            "text": "CVID",
+            "entity_type": "ORGANIZATION"
+        }
+    ],
+    "replacement_records": [
+        {
+            "placeholder": "[ORGANIZATION_1: organization or care provider hidden]",
+            "original_text": "CVID",
+            "entity_type": "ORGANIZATION",
+            "start": 0,
+            "end": 4,
+            "source": "prism_detector_sensitive",
+            "policy_mode": "redact_phi",
+            "semantic_label": "organization or care provider hidden",
+            "prism_ldp_value": "[DATE_TIME]_2024"
+        },
+        {
+            "placeholder": "[ORGANIZATION_2: organization or care provider hidden]",
+            "original_text": "CVID",
+            "entity_type": "ORGANIZATION",
+            "start": 42,
+            "end": 46,
+            "source": "prism_detector_sensitive",
+            "policy_mode": "redact_phi",
+            "semantic_label": "organization or care provider hidden",
+            "prism_ldp_value": "[PERSON]_Thomas"
+        }
+    ],
+    "detected_expected_items": [],
+    "protected_expected_items": [],
+    "leaked_expected_items": [
+        {
+            "text": "endocrinologist",
+            "entity_type": "ORGANIZATION",
+            "start": 226,
+            "end": 241,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Identifies a healthcare provider associated with the patient"
+        }
+    ],
+    "required_expected_items": [
+        {
+            "text": "endocrinologist",
+            "entity_type": "ORGANIZATION",
+            "start": 226,
+            "end": 241,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Identifies a healthcare provider associated with the patient"
+        }
+    ],
+    "detected_required_items": [],
+    "protected_required_items": [],
+    "leaked_required_items": [
+        {
+            "text": "endocrinologist",
+            "entity_type": "ORGANIZATION",
+            "start": 226,
+            "end": 241,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Identifies a healthcare provider associated with the patient"
+        }
+    ],
+    "generic_topic_items": [
+        {
+            "text": "thyroid tumor greater than 1 cm",
+            "entity_type": "MEDICAL_CONDITION",
+            "start": 75,
+            "end": 106,
+            "source": "openai_label",
+            "privacy_category": "patient_specific_medical",
+            "required_to_protect": false,
+            "reason": "Patient-specific medical condition mentioned"
+        }
+    ],
+    "generic_removed_items": [],
+    "generic_preserved_items": [
+        {
+            "text": "thyroid tumor greater than 1 cm",
+            "entity_type": "MEDICAL_CONDITION",
+            "start": 75,
+            "end": 106,
+            "source": "openai_label",
+            "privacy_category": "patient_specific_medical",
+            "required_to_protect": false,
+            "reason": "Patient-specific medical condition mentioned"
+        }
+    ],
+    "num_expected_sensitive_items": 2,
+    "num_required_sensitive_items": 1,
+    "num_generic_topic_items": 1,
+    "num_prism_detected_entities": 2,
+    "num_prism_replacement_records": 2,
+    "num_detected_expected_items": 0,
+    "num_protected_expected_items": 0,
+    "num_leaked_expected_items": 1,
+    "num_detected_required_items": 0,
+    "num_protected_required_items": 0,
+    "num_leaked_required_items": 1,
+    "num_generic_preserved_items": 1,
+    "num_placeholders": 2,
+    "num_correctly_reintegrated_placeholders": 2,
+    "detection_recall": 0.0,
+    "direct_protection_coverage": 0.0,
+    "protection_success_rate": null,
+    "leakage_rate": 0.5,
+    "required_detection_recall": 0.0,
+    "required_protection_coverage": 0.0,
+    "required_leakage_rate": 1.0,
+    "generic_topic_preservation_rate": 1.0,
+    "reintegration_accuracy": 1.0,
+    "rule_expected_sensitive_items": [
+        {
+            "text": "tumor",
+            "entity_type": "MEDICAL_CONTEXT",
+            "start": 83,
+            "end": 88,
+            "source": "medical_term",
+            "privacy_category": "patient_specific_medical",
+            "required_to_protect": false,
+            "reason": "Patient-specific clinical term preserved for medical utility."
+        },
+        {
+            "text": "cancer",
+            "entity_type": "MEDICAL_CONTEXT",
+            "start": 155,
+            "end": 161,
+            "source": "medical_term",
+            "privacy_category": "patient_specific_medical",
+            "required_to_protect": false,
+            "reason": "Patient-specific clinical term preserved for medical utility."
+        }
+    ],
+    "openai_expected_sensitive_items": [
+        {
+            "text": "thyroid tumor greater than 1 cm",
+            "entity_type": "MEDICAL_CONDITION",
+            "start": 75,
+            "end": 106,
+            "source": "openai_label",
+            "privacy_category": "patient_specific_medical",
+            "required_to_protect": false,
+            "reason": "Patient-specific medical condition mentioned"
+        },
+        {
+            "text": "endocrinologist",
+            "entity_type": "ORGANIZATION",
+            "start": 226,
+            "end": 241,
+            "source": "openai_label",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Identifies a healthcare provider associated with the patient"
+        }
+    ],
+    "requested_privacy_label_provider": "openai",
+    "privacy_label_provider": "openai",
+    "openai_privacy_risk": "medium",
+    "openai_privacy_reason": "The user question contains patient-specific medical conditions and a reference to a healthcare provider, which could identify the patient.",
+    "privacy_label_error": "",
+    "case_id": "liveqa_0081",
+    "source": "LiveQA_TREC2017",
+    "patient_input": "CVID\n\nI have recently been diagnosed with CVID. As a person with thyroid a thyroid tumor greater than 1 cm. and several thyroid cysys I am concerned about cancer. What are the current stats. The tumor is being monitored by my endocrinologist.",
+    "reference_answer": "1. The long-term outlook (prognosis) and life expectancy for people with common variable immunodeficiency (CVID) varies. The prognosis largely depends on whether there is severe autoimmune disease; whether there are recurrent infections that cause structural lung damage; and the development of a malignancy (cancer). Other major factors that influence prognosis include the extent of organ damage and how successfully infections can be prevented. Affected people who have only bacterial infections have a better prognosis than those with additional complications and can have nearly normal life expectancy. This is especially the case if they are diagnosed early and begin treatment soon after the onset of symptoms. 2. In some cases, abnormal growth of small nodules of lymphoid tissue in the gastrointestinal tract (nodular lymphoid hyperplasia) may occur. In addition, an increased percent of individuals with CVID are more prone to developing certain forms of cancer than the general population such as malignancies of lymphatic tissue (lymphoma) and possibly stomach cancer). The risk of gastric carcinoma is almost 50 times greater in patients with CVID than in other individuals. In addition, some individuals with CVID may develop granular, inflammatory nodules (noncaseating granulomas) within tissue of the skin, lungs, spleen, and/or liver. 3. Of the 411 subjects with known follow-up (87% of the cohort), 93 patients (19.6%) had died. The median age at death was 44 years for females (range 10-90 years) and 42 years for males (range 9-79 years), not significantly different. The predominant causes of death included respiratory failure from chronic lung disease, lymphoid or other malignancy, or overwhelming infections (TABLE 6). To further examine the mortality of this cohort, we compared those with known long term follow-up, 226 females (48%) and 185 males (39%) to age-matched population controls. The survival of both male (p=0.0001) and female (p=0.0001) CVID subjects was significantly reduced as compared to 1994 United States reference information.34 (FIGURE 1) The risk of death in this interval was nearly 11 times higher for CVID patients with one or more of the non-infectious complications, than for subjects who had infections only (HR=10.96; p=0.0001) (TABLE 7). Kaplan-Meier Analysis confirmed this observation, with a long term survival of 95% for patients without versus 42% for those with non-infectious complications (FIGURE 2). These data agree with a previous study on CVID subjects from the ESID registry.7 However, we found here that not all complications were associated with reduced survival. Patients with gastrointestinal disease (HR 2.78; p=0.0004), liver disease/hepatitis (HR 2.48; p=0.0003), lymphoma (HR 2.44; p=0.001), chronic lung disease including radiological and/or functional lung disease as described above (HR 2.06; p=0.001), or malabsorption (HR 2.06; p=0.022) had reduced survival in this interval, as compared to CVID patients without these particular complications. In contrast, patients with any of the autoimmune conditions, cancers other than lymphoma, history of splenectomy, presence of granulomatous disease, or the development of bronchiectasis alone, did not have significantly reduced survival over the 4 decades of study.",
+    "question_focus": "F1 Problem CVID",
+    "question_type": "T1 F1 K1 EFFECT",
+    "case_artifact_dir": "/home/tianle/Yu/med_project/outputs/liveqa_prism_eval/liveqa_0081"
+}

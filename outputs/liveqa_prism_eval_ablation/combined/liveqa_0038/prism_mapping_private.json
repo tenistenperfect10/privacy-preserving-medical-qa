@@ -1,0 +1,43 @@
+{
+    "method": "PRISM-assisted PHI placeholder mapping with preserved clinical content",
+    "detector_mode": "combined",
+    "epsilon_total": 2.0,
+    "alpha": 0.5,
+    "replacement_records": [
+        {
+            "placeholder": "[DATE_TIME_1: date or time detail hidden]",
+            "original_text": "9-1",
+            "entity_type": "DATE_TIME",
+            "start": 315,
+            "end": 318,
+            "source": "prism_detector_sensitive",
+            "policy_mode": "redact_phi",
+            "semantic_label": "date or time detail hidden",
+            "prism_ldp_value": "[NRP]_British"
+        },
+        {
+            "placeholder": "[ORGANIZATION_1: organization or care provider hidden]",
+            "original_text": "APS",
+            "entity_type": "ORGANIZATION",
+            "start": 378,
+            "end": 381,
+            "source": "prism_detector_sensitive",
+            "policy_mode": "redact_phi",
+            "semantic_label": "organization or care provider hidden",
+            "prism_ldp_value": "[ORGANIZATION]_General Hospital"
+        },
+        {
+            "placeholder": "[DATE_TIME_2: date or time detail hidden]",
+            "original_text": "58 year old",
+            "entity_type": "DATE_TIME",
+            "start": 405,
+            "end": 416,
+            "source": "prism_detector_sensitive",
+            "policy_mode": "redact_phi",
+            "semantic_label": "date or time detail hidden",
+            "prism_ldp_value": "[PERSON]_Michael"
+        }
+    ],
+    "preserved_clinical_entities": [],
+    "privacy_note": "This file contains original sensitive patient entities, PRISM LDP values, and local placeholders. The external prompt redacts identity-bearing PHI while preserving clinical content needed for diagnostic support; this mapping file must remain local and must not be sent to external cloud models."
+}

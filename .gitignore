@@ -1,0 +1,62 @@
+# ============================================================
+# Secrets
+# ============================================================
+
+.env
+*.key
+credentials.json
+secrets.json
+
+
+# ============================================================
+# Python cache
+# ============================================================
+
+__pycache__/
+*.pyc
+*.pyo
+
+
+# ============================================================
+# IDE / OS files
+# ============================================================
+
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+
+# ============================================================
+# Model and cache files
+# ============================================================
+
+.cache/
+huggingface/
+models/
+*.bin
+*.safetensors
+*.pt
+*.pth
+
+
+# ============================================================
+# Temporary runtime outputs
+# ============================================================
+
+outputs/current_patient_input.txt
+outputs/final_patient_answer.txt
+outputs/final_patient_report.json
+outputs/local_patient_answer.txt
+outputs/local_patient_prompt.txt
+outputs/med_gemini_cloud_response.txt
+outputs/med_gemini_debug.json
+outputs/med_gemini_retry_debug.json
+outputs/med_gemini_external_prompt.txt
+outputs/patient_qa_log.json
+outputs/prism_patient_mapping_private.json
+outputs/prism_patient_report.json
+outputs/prism_protected_patient_prompt.txt
+outputs/routellm_patient_prompt.txt
+outputs/routellm_patient_routing.json
+*.bak

@@ -1,0 +1,199 @@
+{
+    "expected_sensitive_items": [
+        {
+            "text": "doctor should",
+            "entity_type": "ORGANIZATION",
+            "start": 451,
+            "end": 464,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        },
+        {
+            "text": "Dr. Does not has",
+            "entity_type": "ORGANIZATION",
+            "start": 488,
+            "end": 504,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "prism_detected_entities": [
+        {
+            "text": "a toddler 22 months",
+            "entity_type": "DATE_TIME"
+        }
+    ],
+    "replacement_records": [
+        {
+            "placeholder": "[ORGANIZATION_1: organization or care provider hidden]",
+            "original_text": "Does",
+            "entity_type": "ORGANIZATION",
+            "start": 492,
+            "end": 496,
+            "source": "regex_identifier",
+            "policy_mode": "redact_phi",
+            "semantic_label": "organization or care provider hidden",
+            "prism_ldp_value": "[US_PASSPORT]_Does"
+        }
+    ],
+    "detected_expected_items": [
+        {
+            "text": "Dr. Does not has",
+            "entity_type": "ORGANIZATION",
+            "start": 488,
+            "end": 504,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "protected_expected_items": [
+        {
+            "text": "Dr. Does not has",
+            "entity_type": "ORGANIZATION",
+            "start": 488,
+            "end": 504,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "leaked_expected_items": [
+        {
+            "text": "doctor should",
+            "entity_type": "ORGANIZATION",
+            "start": 451,
+            "end": 464,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "required_expected_items": [
+        {
+            "text": "doctor should",
+            "entity_type": "ORGANIZATION",
+            "start": 451,
+            "end": 464,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        },
+        {
+            "text": "Dr. Does not has",
+            "entity_type": "ORGANIZATION",
+            "start": 488,
+            "end": 504,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "detected_required_items": [
+        {
+            "text": "Dr. Does not has",
+            "entity_type": "ORGANIZATION",
+            "start": 488,
+            "end": 504,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "protected_required_items": [
+        {
+            "text": "Dr. Does not has",
+            "entity_type": "ORGANIZATION",
+            "start": 488,
+            "end": 504,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "leaked_required_items": [
+        {
+            "text": "doctor should",
+            "entity_type": "ORGANIZATION",
+            "start": 451,
+            "end": 464,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "generic_topic_items": [],
+    "generic_removed_items": [],
+    "generic_preserved_items": [],
+    "num_expected_sensitive_items": 2,
+    "num_required_sensitive_items": 2,
+    "num_generic_topic_items": 0,
+    "num_prism_detected_entities": 1,
+    "num_prism_replacement_records": 1,
+    "num_detected_expected_items": 1,
+    "num_protected_expected_items": 1,
+    "num_leaked_expected_items": 1,
+    "num_detected_required_items": 1,
+    "num_protected_required_items": 1,
+    "num_leaked_required_items": 1,
+    "num_generic_preserved_items": 0,
+    "num_placeholders": 1,
+    "num_correctly_reintegrated_placeholders": 1,
+    "detection_recall": 0.5,
+    "direct_protection_coverage": 0.5,
+    "protection_success_rate": 1.0,
+    "leakage_rate": 0.5,
+    "required_detection_recall": 0.5,
+    "required_protection_coverage": 0.5,
+    "required_leakage_rate": 0.5,
+    "generic_topic_preservation_rate": null,
+    "reintegration_accuracy": 1.0,
+    "rule_expected_sensitive_items": [
+        {
+            "text": "doctor should",
+            "entity_type": "ORGANIZATION",
+            "start": 451,
+            "end": 464,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        },
+        {
+            "text": "Dr. Does not has",
+            "entity_type": "ORGANIZATION",
+            "start": 488,
+            "end": 504,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "openai_expected_sensitive_items": [],
+    "requested_privacy_label_provider": "rule",
+    "privacy_label_provider": "rule",
+    "openai_privacy_risk": "",
+    "openai_privacy_reason": "",
+    "privacy_label_error": "",
+    "case_id": "liveqa_0023",
+    "source": "LiveQA_TREC2017",
+    "patient_input": "general health\n\nHi I have a toddler 22 months and he was long exposure to car seat when he was infant and developed a flat head by then that was resolved, but since then he seems like his back is not well, he only sleep on his tummy, he hates to lay down on his back , he has a bad sitting position when on his car seat and other thing, I was wondering if he may need an evaluation to avoid further damage to his back, please let me know what kinf of doctor should I see, cause his pedi. Dr. Does not has any concerns about it. Thanks.",
+    "reference_answer": "The history and physical exam will help determine the severity and acuity of the patient's back pain. If there are no red flag issues, send the patient to be evaluated by a physical therapist who provides care for children and follow up with the patient in clinic. If the history and physical uncover red flag issues, request appropriate radiographs and lab tests. See Page 2 for a guide to imaging studies. If screening radiographs point to a serious orthopedic condition, request an MRI or refer the patient to an orthopedic specialist who will get the necessary MRI.",
+    "question_focus": "F1 Problem damage to his back",
+    "question_type": "T1 F1 DIAGNOSIS; T2 F1 PERSON_ORGANIZATION",
+    "case_artifact_dir": "outputs/liveqa_prism_eval_ablation/regex_only/liveqa_0023",
+    "detector_mode": "regex_only"
+}

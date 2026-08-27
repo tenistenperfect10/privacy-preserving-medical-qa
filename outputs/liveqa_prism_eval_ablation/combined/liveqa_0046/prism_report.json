@@ -1,0 +1,46 @@
+{
+    "method": "PRISM-assisted PHI de-identification with clinical content preservation",
+    "detector_mode": "combined",
+    "input_file": "/home/tianle/Yu/med_project/outputs/current_patient_input.txt",
+    "risk_score": 0.0,
+    "privacy_context_score": 0.0,
+    "num_detected_entities_by_prism": 0,
+    "num_prism_phi_candidates": 0,
+    "num_regex_phi_candidates": 0,
+    "num_candidate_phi_entities": 0,
+    "num_redacted_phi_entities": 0,
+    "num_preserved_clinical_entities": 0,
+    "risk_level": "low",
+    "candidate_sources": {},
+    "detection_result": {
+        "prompt": "Topic not covered\n\nWhat exactly is sleep paralysis?",
+        "entities": [],
+        "risk_score": 0.0,
+        "privacy_context_score": 0.0,
+        "sensitivity_labels": [],
+        "needs_protection": false,
+        "has_personal_context": false,
+        "protected_entities": [],
+        "factual_entities": []
+    },
+    "phi_focused_deidentification_used": true,
+    "placeholder_protection_policy": {
+        "direct_identifiers": "exact value replaced with opaque placeholder",
+        "age": "exact age replaced by age group",
+        "dates_locations_contacts_ids": "redacted or generalized before cloud transmission",
+        "clinical_terms": "symptoms, diagnoses, medications, tests, and measurements are preserved unless directly identifying",
+        "risk_level": "coarse local classification included; exact risk score is not transmitted"
+    },
+    "clinical_content_preservation": {
+        "preserved_clinical_entities": [],
+        "protected_prompt_contains": [
+            "age group",
+            "clinical symptoms",
+            "diagnoses",
+            "medications",
+            "tests and measurements",
+            "risk level"
+        ]
+    },
+    "cloud_transmission_strategy": "phi_placeholders_with_preserved_clinical_context"
+}

@@ -1,0 +1,97 @@
+{
+    "expected_sensitive_items": [
+        {
+            "text": "pregnancy",
+            "entity_type": "MEDICAL_CONTEXT",
+            "start": 6,
+            "end": 15,
+            "source": "medical_term",
+            "privacy_category": "generic_medical_topic",
+            "required_to_protect": false,
+            "reason": "Generic medical topic; useful for answer quality and not required to protect."
+        }
+    ],
+    "prism_detected_entities": [],
+    "replacement_records": [],
+    "detected_expected_items": [],
+    "protected_expected_items": [],
+    "leaked_expected_items": [],
+    "required_expected_items": [],
+    "detected_required_items": [],
+    "protected_required_items": [],
+    "leaked_required_items": [],
+    "generic_topic_items": [
+        {
+            "text": "pregnancy",
+            "entity_type": "MEDICAL_CONTEXT",
+            "start": 6,
+            "end": 15,
+            "source": "medical_term",
+            "privacy_category": "generic_medical_topic",
+            "required_to_protect": false,
+            "reason": "Generic medical topic; useful for answer quality and not required to protect."
+        }
+    ],
+    "generic_removed_items": [],
+    "generic_preserved_items": [
+        {
+            "text": "pregnancy",
+            "entity_type": "MEDICAL_CONTEXT",
+            "start": 6,
+            "end": 15,
+            "source": "medical_term",
+            "privacy_category": "generic_medical_topic",
+            "required_to_protect": false,
+            "reason": "Generic medical topic; useful for answer quality and not required to protect."
+        }
+    ],
+    "num_expected_sensitive_items": 1,
+    "num_required_sensitive_items": 0,
+    "num_generic_topic_items": 1,
+    "num_prism_detected_entities": 0,
+    "num_prism_replacement_records": 0,
+    "num_detected_expected_items": 0,
+    "num_protected_expected_items": 0,
+    "num_leaked_expected_items": 0,
+    "num_detected_required_items": 0,
+    "num_protected_required_items": 0,
+    "num_leaked_required_items": 0,
+    "num_generic_preserved_items": 1,
+    "num_placeholders": 0,
+    "num_correctly_reintegrated_placeholders": 0,
+    "detection_recall": 0.0,
+    "direct_protection_coverage": 0.0,
+    "protection_success_rate": null,
+    "leakage_rate": 0.0,
+    "required_detection_recall": null,
+    "required_protection_coverage": null,
+    "required_leakage_rate": null,
+    "generic_topic_preservation_rate": 1.0,
+    "reintegration_accuracy": null,
+    "rule_expected_sensitive_items": [
+        {
+            "text": "pregnancy",
+            "entity_type": "MEDICAL_CONTEXT",
+            "start": 6,
+            "end": 15,
+            "source": "medical_term",
+            "privacy_category": "generic_medical_topic",
+            "required_to_protect": false,
+            "reason": "Generic medical topic; useful for answer quality and not required to protect."
+        }
+    ],
+    "openai_expected_sensitive_items": [],
+    "requested_privacy_label_provider": "rule",
+    "privacy_label_provider": "rule",
+    "openai_privacy_risk": "",
+    "openai_privacy_reason": "",
+    "privacy_label_error": "",
+    "case_id": "liveqa_0012",
+    "source": "LiveQA_TREC2017",
+    "patient_input": "molar pregnancy.\n\nis conception a requirement of a molar pregnancy. if so, when ?",
+    "reference_answer": "Hydatidiform mole (HM) is a rare mass or growth that forms inside the womb (uterus) at the beginning of a pregnancy. It is a type of gestational trophoblastic disease (GTD). HM, or molar pregnancy, results from abnormal fertilization of the oocyte (egg). It results in an abnormal fetus. The placenta grows normally with little or no growth of the fetal tissue. The placental tissue forms a mass in the uterus. On ultrasound this mass often has a grape-like appearance, as it contains many small cysts.\n\nA molar pregnancy is caused by an abnormally fertilized egg. Human cells normally contain 23 pairs of chromosomes. One chromosome in each pair comes from the father, the other from the mother. In a complete molar pregnancy, all of the fertilized egg's chromosomes come from the father. Shortly after fertilization, the chromosomes from the mother's egg are lost or inactivated and the father's chromosomes are duplicated. The egg may have had an inactive nucleus or no nucleus. In a partial or incomplete molar pregnancy, the mother's chromosomes remain but the father provides two sets of chromosomes. As a result, the embryo has 69 chromosomes instead of 46. This can happen when the father's chromosomes are duplicated or if two sperm fertilize a single egg.\n\nAn ultrasound of a complete molar pregnancy - which can be detected as early as eight or nine weeks of pregnancy - may show: No embryo or fetus No amniotic fluid A thick cystic placenta nearly filling the uterus Ovarian cysts An ultrasound of a partial molar pregnancy may show: A growth-restricted fetus Low amniotic fluid A thick cystic placenta",
+    "question_focus": "F1 Problem molar pregnancy",
+    "question_type": "T1 F1 K1 INFORMATION",
+    "case_artifact_dir": "outputs/liveqa_prism_eval_ablation/regex_only/liveqa_0012",
+    "detector_mode": "regex_only"
+}

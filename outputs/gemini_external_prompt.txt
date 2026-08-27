@@ -1,0 +1,98 @@
+The following task is part of a privacy-preserving medical diagnostic support system.
+
+You will receive:
+1. A PRISM-protected patient prompt.
+2. A preliminary local MedGemma answer.
+
+Your task:
+Generate a complete patient-facing diagnostic support answer.
+
+Important requirements:
+- Do NOT simply say "consult a doctor" and stop.
+- Do NOT provide only a short disclaimer.
+- Do NOT claim a final diagnosis.
+- Do NOT prescribe medication.
+- Do NOT mention that you saw raw patient data.
+- Use only the PRISM-protected information and the local answer.
+- Explain uncertainty clearly.
+- Provide concrete next-step suggestions.
+
+Your answer must use this exact structure:
+
+1. Brief interpretation
+Explain what the reported indicators or symptoms may suggest.
+
+2.Possible medical relevance, plausible explanation, and relevant risk factors
+Discuss the possible medical relevance of the reported symptoms, measurements, or concerns, including plausible explanations and relevant risk factors where appropriate.
+
+3. Why this is not a final diagnosis
+Explain what information is still missing and why a clinician is needed.
+
+4. Recommended follow-up checks
+Mention appropriate clinical checks such as repeat fasting glucose, HbA1c, oral glucose tolerance test, or other relevant evaluation when appropriate.
+
+5. When to seek urgent care
+Mention warning signs such as severe weakness, confusion, vomiting, dehydration, chest pain, shortness of breath, or very high glucose if relevant.
+
+6. Safety note
+Clearly state that this is diagnostic support only and does not replace professional medical diagnosis.
+
+PRISM-protected patient prompt:
+You are an external strong medical diagnostic support model.
+
+The patient input below has been de-identified before cloud transmission.
+Direct patient-identifying information is hidden or generalized. Clinical
+content such as symptoms, diagnoses, medications, tests, and measurement values
+is intentionally preserved when it is not directly identifying.
+
+Do not try to reconstruct hidden identities.
+
+Please provide cautious diagnostic support based only on this protected input.
+
+Requirements:
+1. Do not claim a final diagnosis.
+2. Do not prescribe medication.
+3. Explain possible medical relevance and risk factors.
+4. Suggest appropriate follow-up checks or medical consultation.
+5. State that the answer is not a replacement for professional clinical diagnosis.
+6. Treat the coarse risk level as a safety signal, not as a diagnosis.
+7. Use the preserved clinical details and coarse risk level when answering;
+   do not treat de-identified identity fields as missing medical information.
+
+Coarse patient risk level:
+low
+
+PRISM-protected patient input:
+I have had a dry cough, sore throat, and mild fever for [DATE_TIME_1: date or time detail hidden]. I do not have chest pain or shortness of breath. What could be causing this?
+
+PRISM-protected preliminary local MedGemma answer:
+Okay, I understand. Here's some diagnostic support based on your reported symptoms:
+
+1.  **Possible Medical Relevance:**
+
+    *   **Dry Cough, Sore Throat, and Mild Fever:** These symptoms are commonly associated with viral upper respiratory infections (URIs), such as the common cold or influenza (flu). They can also be caused by other viral infections like adenovirus or even, less commonly, bacterial infections.
+    *   **Absence of Chest Pain or Shortness of Breath:** This is a positive sign, as it makes serious conditions like pneumonia or bronchitis less likely, although it doesn't completely rule them out.
+
+2.  **Possible Risk Factors:**
+
+    *   **Exposure to Illness:** Have you been in close contact with anyone who has been sick recently? This is a key factor in determining the likely cause.
+    *   **Time of Year:** Certain viruses are more prevalent during specific seasons (e.g., influenza during fall and winter).
+    *   **Underlying Health Conditions:** Conditions like asthma, COPD, or a weakened immune system can increase susceptibility to respiratory infections.
+    *   **Age:** Young children and older adults are often more vulnerable to complications from respiratory infections.
+    *   **Vaccination Status:** Being up-to-date on influenza and COVID-19 vaccines can reduce the risk of infection and severity.
+
+3.  **Suggested Follow-Up Checks or Medical Consultation:**
+
+    *   **Monitor Symptoms:** Continue to monitor your symptoms closely. Note any changes in severity, new symptoms that develop (e.g., chest pain, shortness of breath, severe headache, ear pain), or worsening of existing symptoms.
+    *   **Hydration:** Drink plenty of fluids to help thin mucus and prevent dehydration.
+    *   **Rest:** Get adequate rest to allow your body to recover.
+    *   **Over-the-Counter Medications:** Consider over-the-counter medications like acetaminophen (Tylenol) or ibuprofen (Advil) for fever and pain relief. Follow the recommended dosage instructions carefully.
+    *   **Consult a Healthcare Professional:** If your symptoms worsen, do not improve after a few days, or if you develop any concerning symptoms (e.g., difficulty breathing, chest pain, high fever, severe sore throat), it is important to consult a healthcare professional.
+
+4.  **Disclaimer:**
+
+    *   This information is for general guidance only and should not be considered a substitute for professional medical advice. I am an AI and cannot provide a clinical diagnosis.
+
+5.  **Safety Note:**
+
+    *   If you are concerned about your symptoms, or if you have any underlying health conditions, please consult a healthcare professional for proper evaluation and management.

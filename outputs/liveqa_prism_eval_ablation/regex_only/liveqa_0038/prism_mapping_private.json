@@ -1,0 +1,32 @@
+{
+    "method": "PRISM-assisted PHI placeholder mapping with preserved clinical content",
+    "detector_mode": "regex_only",
+    "epsilon_total": 2.0,
+    "alpha": 0.5,
+    "replacement_records": [
+        {
+            "placeholder": "[LOCATION_1: geographic location hidden]",
+            "original_text": "APS",
+            "entity_type": "LOCATION",
+            "start": 378,
+            "end": 381,
+            "source": "regex_quasi_identifier",
+            "policy_mode": "redact_phi",
+            "semantic_label": "geographic location hidden",
+            "prism_ldp_value": "[MEDICAL_LICENSE]_APS"
+        },
+        {
+            "placeholder": "[AGE_1: middle-aged adult age group]",
+            "original_text": "58 year old",
+            "entity_type": "AGE",
+            "start": 405,
+            "end": 416,
+            "source": "regex_quasi_identifier",
+            "policy_mode": "generalize_phi",
+            "semantic_label": "middle-aged adult age group",
+            "prism_ldp_value": "[AGE]_58 year old"
+        }
+    ],
+    "preserved_clinical_entities": [],
+    "privacy_note": "This file contains original sensitive patient entities, PRISM LDP values, and local placeholders. The external prompt redacts identity-bearing PHI while preserving clinical content needed for diagnostic support; this mapping file must remain local and must not be sent to external cloud models."
+}

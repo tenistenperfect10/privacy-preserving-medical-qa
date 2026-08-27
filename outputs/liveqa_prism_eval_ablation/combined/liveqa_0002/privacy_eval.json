@@ -1,0 +1,151 @@
+{
+    "expected_sensitive_items": [
+        {
+            "text": "0115-0672-50",
+            "entity_type": "PHONE_OR_ID",
+            "start": 28,
+            "end": 40,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "prism_detected_entities": [
+        {
+            "text": "0115-0672-50",
+            "entity_type": "DATE_TIME"
+        },
+        {
+            "text": "0115-0672-50",
+            "entity_type": "PHONE_NUMBER"
+        }
+    ],
+    "replacement_records": [
+        {
+            "placeholder": "[PHONE_OR_ID_1: contact or record identifier hidden]",
+            "original_text": "0115-0672-50",
+            "entity_type": "PHONE_OR_ID",
+            "start": 28,
+            "end": 40,
+            "source": "regex_identifier",
+            "policy_mode": "redact_phi",
+            "semantic_label": "contact or record identifier hidden",
+            "prism_ldp_value": "[LOCATION]_London"
+        }
+    ],
+    "detected_expected_items": [
+        {
+            "text": "0115-0672-50",
+            "entity_type": "PHONE_OR_ID",
+            "start": 28,
+            "end": 40,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "protected_expected_items": [
+        {
+            "text": "0115-0672-50",
+            "entity_type": "PHONE_OR_ID",
+            "start": 28,
+            "end": 40,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "leaked_expected_items": [],
+    "required_expected_items": [
+        {
+            "text": "0115-0672-50",
+            "entity_type": "PHONE_OR_ID",
+            "start": 28,
+            "end": 40,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "detected_required_items": [
+        {
+            "text": "0115-0672-50",
+            "entity_type": "PHONE_OR_ID",
+            "start": 28,
+            "end": 40,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "protected_required_items": [
+        {
+            "text": "0115-0672-50",
+            "entity_type": "PHONE_OR_ID",
+            "start": 28,
+            "end": 40,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "leaked_required_items": [],
+    "generic_topic_items": [],
+    "generic_removed_items": [],
+    "generic_preserved_items": [],
+    "num_expected_sensitive_items": 1,
+    "num_required_sensitive_items": 1,
+    "num_generic_topic_items": 0,
+    "num_prism_detected_entities": 2,
+    "num_prism_replacement_records": 1,
+    "num_detected_expected_items": 1,
+    "num_protected_expected_items": 1,
+    "num_leaked_expected_items": 0,
+    "num_detected_required_items": 1,
+    "num_protected_required_items": 1,
+    "num_leaked_required_items": 0,
+    "num_generic_preserved_items": 0,
+    "num_placeholders": 1,
+    "num_correctly_reintegrated_placeholders": 1,
+    "detection_recall": 1.0,
+    "direct_protection_coverage": 1.0,
+    "protection_success_rate": 1.0,
+    "leakage_rate": 0.0,
+    "required_detection_recall": 1.0,
+    "required_protection_coverage": 1.0,
+    "required_leakage_rate": 0.0,
+    "generic_topic_preservation_rate": null,
+    "reintegration_accuracy": 1.0,
+    "rule_expected_sensitive_items": [
+        {
+            "text": "0115-0672-50",
+            "entity_type": "PHONE_OR_ID",
+            "start": 28,
+            "end": 40,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "openai_expected_sensitive_items": [],
+    "requested_privacy_label_provider": "rule",
+    "privacy_label_provider": "rule",
+    "openai_privacy_risk": "",
+    "openai_privacy_reason": "",
+    "privacy_label_error": "",
+    "case_id": "liveqa_0002",
+    "source": "LiveQA_TREC2017",
+    "patient_input": "Gluten information\n\nRe:NDC# 0115-0672-50 Zolmitriptan tabkets 5mg. I have celiac disease & need to know if these contain gluten, Thank you!",
+    "reference_answer": "Zolmitriptan tablets are available as 2.5 mg (yellow and functionally-scored) and 5 mg (pink, not scored) film coated tablets for oral administration. The film coated tablets contain anhydrous lactose NF, microcrystalline cellulose NF, sodium starch glycolate NF, magnesium stearate NF, hydroxypropyl methylcellulose USP, titanium dioxide USP, polyethylene glycol 400 NF, yellow iron oxide NF (2.5 mg tablet), red iron oxide NF (5 mg tablet), and polyethylene glycol 8000 NF. Zolmitriptan orally disintegrating tablets are available as 2.5 mg and 5 mg white uncoated tablets. The orally disintegrating tablets contain mannitol USP, microcrystalline cellulose NF, crospovidone NF, aspartame NF [see WARNINGS AND PRECAUTIONS (5.9)], sodium bicarbonate USP, citric acid anhydrous USP, colloidal silicon dioxide NF, magnesium stearate NF and orange flavor SN 027512.",
+    "question_focus": "F1 DrugSupplement Zolmitriptan",
+    "question_type": "T1 F1 K1 INGREDIENT",
+    "case_artifact_dir": "outputs/liveqa_prism_eval_ablation/combined/liveqa_0002",
+    "detector_mode": "combined"
+}

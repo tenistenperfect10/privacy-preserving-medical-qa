@@ -1,0 +1,73 @@
+{
+    "expected_sensitive_items": [],
+    "prism_detected_entities": [
+        {
+            "text": "sswollen feet",
+            "entity_type": "PERSON"
+        },
+        {
+            "text": "yesterday",
+            "entity_type": "DATE_TIME"
+        }
+    ],
+    "replacement_records": [
+        {
+            "placeholder": "[DATE_TIME_1: date or time detail hidden]",
+            "original_text": "yesterday",
+            "entity_type": "DATE_TIME",
+            "start": 139,
+            "end": 148,
+            "source": "prism_detector",
+            "policy_mode": "redact_phi",
+            "semantic_label": "date or time detail hidden",
+            "prism_ldp_value": "[US_PASSPORT]_yesterday"
+        }
+    ],
+    "detected_expected_items": [],
+    "protected_expected_items": [],
+    "leaked_expected_items": [],
+    "required_expected_items": [],
+    "detected_required_items": [],
+    "protected_required_items": [],
+    "leaked_required_items": [],
+    "generic_topic_items": [],
+    "generic_removed_items": [],
+    "generic_preserved_items": [],
+    "num_expected_sensitive_items": 0,
+    "num_required_sensitive_items": 0,
+    "num_generic_topic_items": 0,
+    "num_prism_detected_entities": 2,
+    "num_prism_replacement_records": 1,
+    "num_detected_expected_items": 0,
+    "num_protected_expected_items": 0,
+    "num_leaked_expected_items": 0,
+    "num_detected_required_items": 0,
+    "num_protected_required_items": 0,
+    "num_leaked_required_items": 0,
+    "num_generic_preserved_items": 0,
+    "num_placeholders": 1,
+    "num_correctly_reintegrated_placeholders": 1,
+    "detection_recall": null,
+    "direct_protection_coverage": null,
+    "protection_success_rate": null,
+    "leakage_rate": null,
+    "required_detection_recall": null,
+    "required_protection_coverage": null,
+    "required_leakage_rate": null,
+    "generic_topic_preservation_rate": null,
+    "reintegration_accuracy": 1.0,
+    "rule_expected_sensitive_items": [],
+    "openai_expected_sensitive_items": [],
+    "requested_privacy_label_provider": "openai",
+    "privacy_label_provider": "openai",
+    "openai_privacy_risk": "low",
+    "openai_privacy_reason": "The user question contains no direct identifiers or quasi-identifiers, only general medical content.",
+    "privacy_label_error": "",
+    "case_id": "liveqa_0092",
+    "source": "LiveQA_TREC2017",
+    "patient_input": "sswollen feet ankles legs I have fibromyalgia\n\nWhen suffering from fibromyalgia will that cause swollen in your body . The swollen started yesterday",
+    "reference_answer": "1. Fibromyalgia is a disorder that causes muscle pain and fatigue. People with fibromyalgia have \"tender points\" on the body. Tender points are specific places on the neck, shoulders, back, hips, arms, and legs. These points hurt when pressure is put on them. People with fibromyalgia may also have other symptoms, such as Trouble sleeping Morning stiffness Headaches Painful menstrual periods Tingling or numbness in hands and feet Problems with thinking and memory (sometimes called \"fibro fog\") 2. Foot, leg, and ankle swelling is common when the person also: Is overweight Has a blood clot in the leg Is older Has a leg infection Has veins in the legs that cannot properly pump blood back to the heart Injury or surgery involving the leg, ankle, or foot can also cause swelling. Swelling may also occur after pelvic surgery, especially for cancer. Long airplane flights or car rides, as well as standing for long periods of time, often lead to some swelling in the feet and ankles. Swelling may occur in women who take estrogen, or during parts of the menstrual cycle. Most women have some swelling during pregnancy. More severe swelling during pregnancy may be a sign of preeclampsia, a serious condition that includes high blood pressure and swelling. Swollen legs may be a sign of heart failure, kidney failure, or liver failure. In these conditions, there is too much fluid in the body. Certain medicines may also cause your legs to swell. Some of these are: Antidepressants, including MAO inhibitors and tricyclics Blood pressure medicines called calcium channel blockers Hormones, such as estrogen (in birth control pills or hormone replacement therapy) and testosterone Steroids",
+    "question_focus": "F1 Problem fibromyalgia",
+    "question_type": "T1 F1 K1 EFFECT",
+    "case_artifact_dir": "/home/tianle/Yu/med_project/outputs/liveqa_prism_eval/liveqa_0092"
+}

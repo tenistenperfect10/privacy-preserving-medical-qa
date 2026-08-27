@@ -1,0 +1,100 @@
+{
+    "expected_sensitive_items": [],
+    "prism_detected_entities": [
+        {
+            "text": "today",
+            "entity_type": "DATE_TIME"
+        },
+        {
+            "text": "BP",
+            "entity_type": "ORGANIZATION"
+        },
+        {
+            "text": "70-80",
+            "entity_type": "DATE_TIME"
+        }
+    ],
+    "replacement_records": [
+        {
+            "placeholder": "[DATE_TIME_1: date or time detail hidden]",
+            "original_text": "today",
+            "entity_type": "DATE_TIME",
+            "start": 650,
+            "end": 655,
+            "source": "prism_detector_sensitive",
+            "policy_mode": "redact_phi",
+            "semantic_label": "date or time detail hidden",
+            "prism_ldp_value": "[LOCATION]_Vienna"
+        },
+        {
+            "placeholder": "[ORGANIZATION_1: organization or care provider hidden]",
+            "original_text": "BP",
+            "entity_type": "ORGANIZATION",
+            "start": 657,
+            "end": 659,
+            "source": "prism_detector_sensitive",
+            "policy_mode": "redact_phi",
+            "semantic_label": "organization or care provider hidden",
+            "prism_ldp_value": "[DATE_TIME]_Tuesday"
+        },
+        {
+            "placeholder": "[DATE_TIME_2: date or time detail hidden]",
+            "original_text": "70-80",
+            "entity_type": "DATE_TIME",
+            "start": 686,
+            "end": 691,
+            "source": "prism_detector_sensitive",
+            "policy_mode": "redact_phi",
+            "semantic_label": "date or time detail hidden",
+            "prism_ldp_value": "[IP_ADDRESS]_192.168.1.1"
+        }
+    ],
+    "detected_expected_items": [],
+    "protected_expected_items": [],
+    "leaked_expected_items": [],
+    "required_expected_items": [],
+    "detected_required_items": [],
+    "protected_required_items": [],
+    "leaked_required_items": [],
+    "generic_topic_items": [],
+    "generic_removed_items": [],
+    "generic_preserved_items": [],
+    "num_expected_sensitive_items": 0,
+    "num_required_sensitive_items": 0,
+    "num_generic_topic_items": 0,
+    "num_prism_detected_entities": 3,
+    "num_prism_replacement_records": 3,
+    "num_detected_expected_items": 0,
+    "num_protected_expected_items": 0,
+    "num_leaked_expected_items": 0,
+    "num_detected_required_items": 0,
+    "num_protected_required_items": 0,
+    "num_leaked_required_items": 0,
+    "num_generic_preserved_items": 0,
+    "num_placeholders": 3,
+    "num_correctly_reintegrated_placeholders": 3,
+    "detection_recall": null,
+    "direct_protection_coverage": null,
+    "protection_success_rate": null,
+    "leakage_rate": null,
+    "required_detection_recall": null,
+    "required_protection_coverage": null,
+    "required_leakage_rate": null,
+    "generic_topic_preservation_rate": null,
+    "reintegration_accuracy": 1.0,
+    "rule_expected_sensitive_items": [],
+    "openai_expected_sensitive_items": [],
+    "requested_privacy_label_provider": "rule",
+    "privacy_label_provider": "rule",
+    "openai_privacy_risk": "",
+    "openai_privacy_reason": "",
+    "privacy_label_error": "",
+    "case_id": "liveqa_0047",
+    "source": "LiveQA_TREC2017",
+    "patient_input": "Article on Exercise for Impaired - Overweight - Asthmatics\n\nI just found the site through the article on breathing difficulty. My frustration is, WHAT exercises to do with asthma? Today I walked out of the door of the house to take a walk, a beautiful, cool, blustery, sunny day. Suddenly I couldn't catch my breath, my upper chest felt 'heavy', and I had to go back inside and sit down for a while. I'm no exercise weenie, before a couple of bad accidents (car crashes waiting at stop lights!) I used to play softball, volleyball, basketball, even a bit of rugby, I was a dancer and a weight-exerciser, a bicyclist, rollerblader, tree climber. Even today, BP is typically 110-120 over 70-80, heart rate is fine too. Is this just asthma? WHAT exercises can I do, safely? Sure, we ALL get it, exercise is good for us. Just which ones? LOTS of us with asthma would love help here. Thanks.",
+    "reference_answer": "Exercise-induced bronchoconstriction (EIB), also called exercise-induced asthma, is a narrowing of the airways in the lungs that is triggered by physical activity. EIB is common in patients with chronic asthma, who frequently experience flare-ups while exercising. But it can also occur in otherwise healthy individuals who experience asthma symptoms only when they exercise. Symptoms of Exercise-Induced Asthma If you have EIB, you may have problems breathing within five to 20 minutes after exercise. Symptoms of EIB are similar to those of chronic asthma, but the timing of the symptoms is closely linked with physical activity. Your symptoms may include: * Wheezing * Tight chest * Cough * Shortness of breath * Chest pain (rarely) Triggers People with EIB are typically very sensitive to both low temperatures and dry air. Air is usually warmed and humidified by the nose, but during demanding activity people breathe more through their mouths. This allows cold, dry air to reach your lower airways and your lungs without passing through your nose, triggering asthma symptoms. Air pollutants, high pollen levels and viral respiratory infections may also be triggers. Other causes of symptoms while exercising include being out of shape, poorly controlled nasal allergies or vocal cord issues. Even the sport you choose can affect your symptoms. Swimming is considered less likely to cause asthma symptoms because the warm, humid environment of the pool does not aggravate the airways. Warm-weather activities and those requiring only short bursts of energy are also recommended. These include: * Hiking * Baseball * Golf * Walking * Leisure biking Because cold, dry air can make symptoms worse, as can activities that require continuous exertion, it is recommended that individuals with EIB avoid sports like: * Cross-country skiing * Running * Soccer * Basketball * Hockey\n\nFortunately, having asthma, even exercise-induced asthma, doesn't have to keep you out of the game. In fact, as many as one in 12 Olympic athletes take asthma medication. The trick is to make sure asthma is well controlled with medication and to choose your activity carefully. Some are good choices, others may be more of a challenge. ... One recent study found that adults who walked three times a week for 12 weeks actually improved asthma control and fitness levels without provoking an attack. ... One study found that people who practiced Hatha yoga two-and-a-half hours a week for 10 weeks were able to cut down on their asthma medication. The same benefit would probably result from Tai Chi, a martial art that also emphasizes breathing, says Dr. Graham. ...",
+    "question_focus": "F1 Problem asthma",
+    "question_type": "T1 F1 K1 LIFESTYLE_DIET",
+    "case_artifact_dir": "outputs/liveqa_prism_eval_ablation/combined/liveqa_0047",
+    "detector_mode": "combined"
+}

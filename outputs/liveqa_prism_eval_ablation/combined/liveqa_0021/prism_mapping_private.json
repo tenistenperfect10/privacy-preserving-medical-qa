@@ -1,0 +1,32 @@
+{
+    "method": "PRISM-assisted PHI placeholder mapping with preserved clinical content",
+    "detector_mode": "combined",
+    "epsilon_total": 2.0,
+    "alpha": 0.5,
+    "replacement_records": [
+        {
+            "placeholder": "[ORGANIZATION_1: organization or care provider hidden]",
+            "original_text": "Beckwith-Wieddeman Syndrome",
+            "entity_type": "ORGANIZATION",
+            "start": 0,
+            "end": 27,
+            "source": "prism_detector",
+            "policy_mode": "redact_phi",
+            "semantic_label": "organization or care provider hidden",
+            "prism_ldp_value": "[URL]_https://example.com"
+        },
+        {
+            "placeholder": "[ORGANIZATION_2: organization or care provider hidden]",
+            "original_text": "Beckwith-Wieddeman Syndrome",
+            "entity_type": "ORGANIZATION",
+            "start": 30,
+            "end": 57,
+            "source": "prism_detector",
+            "policy_mode": "redact_phi",
+            "semantic_label": "organization or care provider hidden",
+            "prism_ldp_value": "[US_PASSPORT]_Beckwith-Wieddeman Syndrome"
+        }
+    ],
+    "preserved_clinical_entities": [],
+    "privacy_note": "This file contains original sensitive patient entities, PRISM LDP values, and local placeholders. The external prompt redacts identity-bearing PHI while preserving clinical content needed for diagnostic support; this mapping file must remain local and must not be sent to external cloud models."
+}

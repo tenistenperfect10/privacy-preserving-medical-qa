@@ -1,0 +1,97 @@
+{
+    "expected_sensitive_items": [
+        {
+            "text": "confusion",
+            "entity_type": "MEDICAL_CONTEXT",
+            "start": 68,
+            "end": 77,
+            "source": "medical_term",
+            "privacy_category": "patient_specific_medical",
+            "required_to_protect": false,
+            "reason": "Patient-specific clinical term preserved for medical utility."
+        }
+    ],
+    "prism_detected_entities": [],
+    "replacement_records": [],
+    "detected_expected_items": [],
+    "protected_expected_items": [],
+    "leaked_expected_items": [],
+    "required_expected_items": [],
+    "detected_required_items": [],
+    "protected_required_items": [],
+    "leaked_required_items": [],
+    "generic_topic_items": [
+        {
+            "text": "confusion",
+            "entity_type": "MEDICAL_CONTEXT",
+            "start": 68,
+            "end": 77,
+            "source": "medical_term",
+            "privacy_category": "patient_specific_medical",
+            "required_to_protect": false,
+            "reason": "Patient-specific clinical term preserved for medical utility."
+        }
+    ],
+    "generic_removed_items": [],
+    "generic_preserved_items": [
+        {
+            "text": "confusion",
+            "entity_type": "MEDICAL_CONTEXT",
+            "start": 68,
+            "end": 77,
+            "source": "medical_term",
+            "privacy_category": "patient_specific_medical",
+            "required_to_protect": false,
+            "reason": "Patient-specific clinical term preserved for medical utility."
+        }
+    ],
+    "num_expected_sensitive_items": 1,
+    "num_required_sensitive_items": 0,
+    "num_generic_topic_items": 1,
+    "num_prism_detected_entities": 0,
+    "num_prism_replacement_records": 0,
+    "num_detected_expected_items": 0,
+    "num_protected_expected_items": 0,
+    "num_leaked_expected_items": 0,
+    "num_detected_required_items": 0,
+    "num_protected_required_items": 0,
+    "num_leaked_required_items": 0,
+    "num_generic_preserved_items": 1,
+    "num_placeholders": 0,
+    "num_correctly_reintegrated_placeholders": 0,
+    "detection_recall": 0.0,
+    "direct_protection_coverage": 0.0,
+    "protection_success_rate": null,
+    "leakage_rate": 0.0,
+    "required_detection_recall": null,
+    "required_protection_coverage": null,
+    "required_leakage_rate": null,
+    "generic_topic_preservation_rate": 1.0,
+    "reintegration_accuracy": null,
+    "rule_expected_sensitive_items": [
+        {
+            "text": "confusion",
+            "entity_type": "MEDICAL_CONTEXT",
+            "start": 68,
+            "end": 77,
+            "source": "medical_term",
+            "privacy_category": "patient_specific_medical",
+            "required_to_protect": false,
+            "reason": "Patient-specific clinical term preserved for medical utility."
+        }
+    ],
+    "openai_expected_sensitive_items": [],
+    "requested_privacy_label_provider": "rule",
+    "privacy_label_provider": "rule",
+    "openai_privacy_risk": "",
+    "openai_privacy_reason": "",
+    "privacy_label_error": "",
+    "case_id": "liveqa_0039",
+    "source": "LiveQA_TREC2017",
+    "patient_input": "side efectes to methadone\n\ni jest started taking methadone and have confusion my face itches",
+    "reference_answer": "The major hazards of methadone are respiratory depression and, to a lesser degree, systemic hypotension. Respiratory arrest, shock, cardiac arrest, and death have occurred. The most frequently observed adverse reactions include lightheadedness, dizziness, sedation, nausea, vomiting, and sweating. These effects seem to be more prominent in ambulatory patients and in those who are not suffering severe pain. In such individuals, lower doses are advisable. Other adverse reactions include the following: (listed alphabetically under each subsection) Body as a Whole asthenia (weakness), edema, headache Cardiovascular (also see WARNINGS: CARDIAC CONDUCTION EFFECTS) - arrhythmias, bigeminal rhythms, bradycardia, cardiomyopathy, ECG abnormalities, extrasystoles, flushing, heart failure, hypotension, palpitations, phlebitis, QT interval prolongation, syncope, T-wave inversion, tachycardia, torsade de pointes, ventricular fibrillation, ventricular tachycardia Digestive abdominal pain, anorexia, biliary tract spasm, constipation, dry mouth, glossitis Hematologic and Lymphatic reversible thrombocytopenia has been described in opioid addicts with chronic hepatitis Metabolic and Nutritional hypokalemia, hypomagnesemia, weight gain Nervous agitation, confusion, disorientation, dysphoria, euphoria, insomnia, seizures Respiratory pulmonary edema, respiratory depression (see WARNINGS: RESPIRATORY DEPRESSION) Skin and Appendages pruritis, urticaria, other skin rashes, and rarely, hemorrhagic urticaria Special Senses hallucinations, visual disturbances Urogenital amenorrhea, antidiuretic effect, reduced libido and/or potency, urinary retention or hesitancy Maintenance on a Stabilized Dose During prolonged administration of methadone, as in a methadone maintenance treatment program, there is usually a gradual, yet progressive, disappearance of side effects over a period of several weeks. However, constipation and sweating often persist.",
+    "question_focus": "F1 DrugSupplement methadone",
+    "question_type": "T1 F1 K1,K2 SIDE_EFFECT",
+    "case_artifact_dir": "outputs/liveqa_prism_eval_ablation/prism_only/liveqa_0039",
+    "detector_mode": "prism_only"
+}

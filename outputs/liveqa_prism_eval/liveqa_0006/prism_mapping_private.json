@@ -1,0 +1,31 @@
+{
+    "method": "PRISM-assisted PHI placeholder mapping with preserved clinical content",
+    "epsilon_total": 2.0,
+    "alpha": 0.5,
+    "replacement_records": [
+        {
+            "placeholder": "[LOCATION_1: geographic location hidden]",
+            "original_text": "Anesthesia",
+            "entity_type": "LOCATION",
+            "start": 42,
+            "end": 52,
+            "source": "prism_detector",
+            "policy_mode": "redact_phi",
+            "semantic_label": "geographic location hidden",
+            "prism_ldp_value": "[URL]_https://company.org"
+        },
+        {
+            "placeholder": "[ORGANIZATION_1: organization or care provider hidden]",
+            "original_text": "FXTAS",
+            "entity_type": "ORGANIZATION",
+            "start": 115,
+            "end": 120,
+            "source": "prism_detector",
+            "policy_mode": "redact_phi",
+            "semantic_label": "organization or care provider hidden",
+            "prism_ldp_value": "[ORGANIZATION]_Google"
+        }
+    ],
+    "preserved_clinical_entities": [],
+    "privacy_note": "This file contains original sensitive patient entities, PRISM LDP values, and local placeholders. The external prompt redacts identity-bearing PHI while preserving clinical content needed for diagnostic support; this mapping file must remain local and must not be sent to external cloud models."
+}

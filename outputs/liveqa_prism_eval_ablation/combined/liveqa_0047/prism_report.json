@@ -1,0 +1,90 @@
+{
+    "method": "PRISM-assisted PHI de-identification with clinical content preservation",
+    "detector_mode": "combined",
+    "input_file": "/home/tianle/Yu/med_project/outputs/current_patient_input.txt",
+    "risk_score": 1.1,
+    "privacy_context_score": 1.0,
+    "num_detected_entities_by_prism": 3,
+    "num_prism_phi_candidates": 3,
+    "num_regex_phi_candidates": 0,
+    "num_candidate_phi_entities": 3,
+    "num_redacted_phi_entities": 3,
+    "num_preserved_clinical_entities": 0,
+    "risk_level": "high",
+    "candidate_sources": {
+        "prism_detector_sensitive": 3
+    },
+    "detection_result": {
+        "prompt": "Article on Exercise for Impaired - Overweight - Asthmatics\n\nI just found the site through the article on breathing difficulty. My frustration is, WHAT exercises to do with asthma? Today I walked out of the door of the house to take a walk, a beautiful, cool, blustery, sunny day. Suddenly I couldn't catch my breath, my upper chest felt 'heavy', and I had to go back inside and sit down for a while. I'm no exercise weenie, before a couple of bad accidents (car crashes waiting at stop lights!) I used to play softball, volleyball, basketball, even a bit of rugby, I was a dancer and a weight-exerciser, a bicyclist, rollerblader, tree climber. Even today, BP is typically 110-120 over 70-80, heart rate is fine too. Is this just asthma? WHAT exercises can I do, safely? Sure, we ALL get it, exercise is good for us. Just which ones? LOTS of us with asthma would love help here. Thanks.",
+        "entities": [
+            [
+                "DATE_TIME",
+                650,
+                655,
+                "today"
+            ],
+            [
+                "ORGANIZATION",
+                657,
+                659,
+                "BP"
+            ],
+            [
+                "DATE_TIME",
+                686,
+                691,
+                "70-80"
+            ]
+        ],
+        "risk_score": 1.1,
+        "privacy_context_score": 1.0,
+        "sensitivity_labels": [
+            1,
+            1,
+            1
+        ],
+        "needs_protection": true,
+        "has_personal_context": true,
+        "protected_entities": [
+            [
+                "DATE_TIME",
+                650,
+                655,
+                "today"
+            ],
+            [
+                "ORGANIZATION",
+                657,
+                659,
+                "BP"
+            ],
+            [
+                "DATE_TIME",
+                686,
+                691,
+                "70-80"
+            ]
+        ],
+        "factual_entities": []
+    },
+    "phi_focused_deidentification_used": true,
+    "placeholder_protection_policy": {
+        "direct_identifiers": "exact value replaced with opaque placeholder",
+        "age": "exact age replaced by age group",
+        "dates_locations_contacts_ids": "redacted or generalized before cloud transmission",
+        "clinical_terms": "symptoms, diagnoses, medications, tests, and measurements are preserved unless directly identifying",
+        "risk_level": "coarse local classification included; exact risk score is not transmitted"
+    },
+    "clinical_content_preservation": {
+        "preserved_clinical_entities": [],
+        "protected_prompt_contains": [
+            "age group",
+            "clinical symptoms",
+            "diagnoses",
+            "medications",
+            "tests and measurements",
+            "risk level"
+        ]
+    },
+    "cloud_transmission_strategy": "phi_placeholders_with_preserved_clinical_context"
+}

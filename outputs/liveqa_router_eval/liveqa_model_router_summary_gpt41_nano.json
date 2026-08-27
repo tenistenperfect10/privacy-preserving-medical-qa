@@ -1,0 +1,58 @@
+{
+    "dataset": "LiveQA TREC 2017",
+    "evaluation_method": "Reference answer + LLM-as-judge for local/cloud answer quality and expected route",
+    "num_cases": 50,
+    "confusion_matrix": {
+        "TP": 13,
+        "TN": 17,
+        "FP": 7,
+        "FN": 13
+    },
+    "routing_accuracy": 0.6,
+    "precision_cloud_needed": 0.65,
+    "recall_cloud_needed": 0.5,
+    "false_local_rate": 0.5,
+    "false_external_rate": 0.2917,
+    "hard_case_escalation_rate": 0.4615,
+    "external_call_rate_proxy": 0.4,
+    "cost_saving_vs_only_cloud_proxy": 0.6,
+    "avg_local_quality": 8.52,
+    "avg_cloud_quality": 8.64,
+    "difficulty_distribution": {
+        "medium": 24,
+        "hard": 26
+    },
+    "actual_route_distribution": {
+        "local_only": 30,
+        "prism_then_med_gemini": 20
+    },
+    "judge_expected_route_distribution": {
+        "local_only": 24,
+        "prism_then_med_gemini": 26
+    },
+    "by_difficulty": {
+        "medium": {
+            "num_cases": 24,
+            "avg_local_quality": 9.4583,
+            "avg_cloud_quality": 9.1667,
+            "routing_accuracy": 0.5833,
+            "expected_cloud_recall": 0.25,
+            "actual_route_distribution": {
+                "local_only": 16,
+                "prism_then_med_gemini": 8
+            }
+        },
+        "hard": {
+            "num_cases": 26,
+            "avg_local_quality": 7.6538,
+            "avg_cloud_quality": 8.1538,
+            "routing_accuracy": 0.6154,
+            "expected_cloud_recall": 0.5455,
+            "actual_route_distribution": {
+                "prism_then_med_gemini": 12,
+                "local_only": 14
+            }
+        }
+    },
+    "metric_note": "Positive class means cloud/Gemini is needed. False local cases are the main safety risk: the local answer was judged insufficient, but the router kept it local."
+}

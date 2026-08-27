@@ -1,0 +1,74 @@
+{
+    "method": "PRISM-assisted PHI de-identification with clinical content preservation",
+    "input_file": "/home/tianle/Yu/med_project/outputs/current_patient_input.txt",
+    "risk_score": 0.6,
+    "privacy_context_score": 1.0,
+    "num_detected_entities_by_prism": 2,
+    "num_candidate_phi_entities": 2,
+    "num_redacted_phi_entities": 2,
+    "num_preserved_clinical_entities": 0,
+    "risk_level": "medium",
+    "candidate_sources": {
+        "prism_detector_sensitive": 2
+    },
+    "detection_result": {
+        "prompt": "very worry and need advise .\n\ndear sir i had car accident 2 months a go . other person blood splash one me and i saw a lot of blood on my hand and some on face . not sure about eye . i didn't wash it immediatly and until 15 minute later then i washed it . am i risk hiv ? thank you .",
+        "entities": [
+            [
+                "DATE_TIME",
+                58,
+                66,
+                "2 months"
+            ],
+            [
+                "DATE_TIME",
+                221,
+                236,
+                "15 minute later"
+            ]
+        ],
+        "risk_score": 0.6,
+        "privacy_context_score": 1.0,
+        "sensitivity_labels": [
+            1,
+            1
+        ],
+        "needs_protection": true,
+        "has_personal_context": true,
+        "protected_entities": [
+            [
+                "DATE_TIME",
+                58,
+                66,
+                "2 months"
+            ],
+            [
+                "DATE_TIME",
+                221,
+                236,
+                "15 minute later"
+            ]
+        ],
+        "factual_entities": []
+    },
+    "phi_focused_deidentification_used": true,
+    "placeholder_protection_policy": {
+        "direct_identifiers": "exact value replaced with opaque placeholder",
+        "age": "exact age replaced by age group",
+        "dates_locations_contacts_ids": "redacted or generalized before cloud transmission",
+        "clinical_terms": "symptoms, diagnoses, medications, tests, and measurements are preserved unless directly identifying",
+        "risk_level": "coarse local classification included; exact risk score is not transmitted"
+    },
+    "clinical_content_preservation": {
+        "preserved_clinical_entities": [],
+        "protected_prompt_contains": [
+            "age group",
+            "clinical symptoms",
+            "diagnoses",
+            "medications",
+            "tests and measurements",
+            "risk level"
+        ]
+    },
+    "cloud_transmission_strategy": "phi_placeholders_with_preserved_clinical_context"
+}

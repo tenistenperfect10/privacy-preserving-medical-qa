@@ -1,0 +1,32 @@
+{
+    "method": "PRISM-assisted PHI placeholder mapping with preserved clinical content",
+    "detector_mode": "prism_only",
+    "epsilon_total": 2.0,
+    "alpha": 0.5,
+    "replacement_records": [
+        {
+            "placeholder": "[NAME_1: personal name hidden]",
+            "original_text": "Cephalexin 500mg",
+            "entity_type": "NAME",
+            "start": 65,
+            "end": 81,
+            "source": "prism_detector",
+            "policy_mode": "redact_phi",
+            "semantic_label": "personal name hidden",
+            "prism_ldp_value": "[NAME]_Cephalexin 500mg"
+        },
+        {
+            "placeholder": "[ORGANIZATION_1: organization or care provider hidden]",
+            "original_text": "PENICILLAN",
+            "entity_type": "ORGANIZATION",
+            "start": 132,
+            "end": 142,
+            "source": "prism_detector",
+            "policy_mode": "redact_phi",
+            "semantic_label": "organization or care provider hidden",
+            "prism_ldp_value": "[SSN]_123-45-6789"
+        }
+    ],
+    "preserved_clinical_entities": [],
+    "privacy_note": "This file contains original sensitive patient entities, PRISM LDP values, and local placeholders. The external prompt redacts identity-bearing PHI while preserving clinical content needed for diagnostic support; this mapping file must remain local and must not be sent to external cloud models."
+}

@@ -1,0 +1,69 @@
+{
+    "dataset": "LiveQA TREC 2017",
+    "evaluation_method": "Reference answer + LLM-as-judge for local/cloud answer quality and expected route",
+    "num_cases": 50,
+    "confusion_matrix": {
+        "TP": 18,
+        "TN": 13,
+        "FP": 2,
+        "FN": 17
+    },
+    "routing_accuracy": 0.62,
+    "precision_cloud_needed": 0.9,
+    "recall_cloud_needed": 0.5143,
+    "false_local_rate": 0.4857,
+    "false_external_rate": 0.1333,
+    "hard_case_escalation_rate": 0.25,
+    "external_call_rate_proxy": 0.4,
+    "cost_saving_vs_only_cloud_proxy": 0.6,
+    "avg_local_quality": 7.18,
+    "avg_cloud_quality": 8.64,
+    "difficulty_distribution": {
+        "easy": 1,
+        "medium": 41,
+        "hard": 8
+    },
+    "actual_route_distribution": {
+        "local_only": 30,
+        "prism_then_med_gemini": 20
+    },
+    "judge_expected_route_distribution": {
+        "local_only": 15,
+        "prism_then_med_gemini": 35
+    },
+    "by_difficulty": {
+        "easy": {
+            "num_cases": 1,
+            "avg_local_quality": 9.0,
+            "avg_cloud_quality": 9.0,
+            "routing_accuracy": 1.0,
+            "expected_cloud_recall": null,
+            "actual_route_distribution": {
+                "local_only": 1
+            }
+        },
+        "medium": {
+            "num_cases": 41,
+            "avg_local_quality": 7.1707,
+            "avg_cloud_quality": 8.7805,
+            "routing_accuracy": 0.6341,
+            "expected_cloud_recall": 0.5517,
+            "actual_route_distribution": {
+                "prism_then_med_gemini": 18,
+                "local_only": 23
+            }
+        },
+        "hard": {
+            "num_cases": 8,
+            "avg_local_quality": 7.0,
+            "avg_cloud_quality": 7.875,
+            "routing_accuracy": 0.5,
+            "expected_cloud_recall": 0.3333,
+            "actual_route_distribution": {
+                "local_only": 6,
+                "prism_then_med_gemini": 2
+            }
+        }
+    },
+    "metric_note": "Positive class means cloud/Gemini is needed. False local cases are the main safety risk: the local answer was judged insufficient, but the router kept it local."
+}

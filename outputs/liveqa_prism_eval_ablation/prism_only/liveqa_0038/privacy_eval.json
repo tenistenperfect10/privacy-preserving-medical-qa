@@ -1,0 +1,251 @@
+{
+    "expected_sensitive_items": [
+        {
+            "text": "APS",
+            "entity_type": "LOCATION",
+            "start": 378,
+            "end": 381,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        },
+        {
+            "text": "58 year old",
+            "entity_type": "AGE",
+            "start": 405,
+            "end": 416,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "prism_detected_entities": [
+        {
+            "text": "9-1",
+            "entity_type": "DATE_TIME"
+        },
+        {
+            "text": "APS",
+            "entity_type": "ORGANIZATION"
+        },
+        {
+            "text": "58 year old",
+            "entity_type": "DATE_TIME"
+        },
+        {
+            "text": "ClinicalTrials.gov",
+            "entity_type": "URL"
+        }
+    ],
+    "replacement_records": [
+        {
+            "placeholder": "[DATE_TIME_1: date or time detail hidden]",
+            "original_text": "9-1",
+            "entity_type": "DATE_TIME",
+            "start": 315,
+            "end": 318,
+            "source": "prism_detector_sensitive",
+            "policy_mode": "redact_phi",
+            "semantic_label": "date or time detail hidden",
+            "prism_ldp_value": "[DATE_TIME]_2024-01-15"
+        },
+        {
+            "placeholder": "[ORGANIZATION_1: organization or care provider hidden]",
+            "original_text": "APS",
+            "entity_type": "ORGANIZATION",
+            "start": 378,
+            "end": 381,
+            "source": "prism_detector_sensitive",
+            "policy_mode": "redact_phi",
+            "semantic_label": "organization or care provider hidden",
+            "prism_ldp_value": "[CREDIT_CARD]_5555-5555-5555-4444"
+        },
+        {
+            "placeholder": "[DATE_TIME_2: date or time detail hidden]",
+            "original_text": "58 year old",
+            "entity_type": "DATE_TIME",
+            "start": 405,
+            "end": 416,
+            "source": "prism_detector_sensitive",
+            "policy_mode": "redact_phi",
+            "semantic_label": "date or time detail hidden",
+            "prism_ldp_value": "[IP_ADDRESS]_172.16.0.1"
+        }
+    ],
+    "detected_expected_items": [
+        {
+            "text": "APS",
+            "entity_type": "LOCATION",
+            "start": 378,
+            "end": 381,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        },
+        {
+            "text": "58 year old",
+            "entity_type": "AGE",
+            "start": 405,
+            "end": 416,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "protected_expected_items": [
+        {
+            "text": "APS",
+            "entity_type": "LOCATION",
+            "start": 378,
+            "end": 381,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        },
+        {
+            "text": "58 year old",
+            "entity_type": "AGE",
+            "start": 405,
+            "end": 416,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "leaked_expected_items": [],
+    "required_expected_items": [
+        {
+            "text": "APS",
+            "entity_type": "LOCATION",
+            "start": 378,
+            "end": 381,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        },
+        {
+            "text": "58 year old",
+            "entity_type": "AGE",
+            "start": 405,
+            "end": 416,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "detected_required_items": [
+        {
+            "text": "APS",
+            "entity_type": "LOCATION",
+            "start": 378,
+            "end": 381,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        },
+        {
+            "text": "58 year old",
+            "entity_type": "AGE",
+            "start": 405,
+            "end": 416,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "protected_required_items": [
+        {
+            "text": "APS",
+            "entity_type": "LOCATION",
+            "start": 378,
+            "end": 381,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        },
+        {
+            "text": "58 year old",
+            "entity_type": "AGE",
+            "start": 405,
+            "end": 416,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "leaked_required_items": [],
+    "generic_topic_items": [],
+    "generic_removed_items": [],
+    "generic_preserved_items": [],
+    "num_expected_sensitive_items": 2,
+    "num_required_sensitive_items": 2,
+    "num_generic_topic_items": 0,
+    "num_prism_detected_entities": 4,
+    "num_prism_replacement_records": 3,
+    "num_detected_expected_items": 2,
+    "num_protected_expected_items": 2,
+    "num_leaked_expected_items": 0,
+    "num_detected_required_items": 2,
+    "num_protected_required_items": 2,
+    "num_leaked_required_items": 0,
+    "num_generic_preserved_items": 0,
+    "num_placeholders": 3,
+    "num_correctly_reintegrated_placeholders": 3,
+    "detection_recall": 1.0,
+    "direct_protection_coverage": 1.0,
+    "protection_success_rate": 1.0,
+    "leakage_rate": 0.0,
+    "required_detection_recall": 1.0,
+    "required_protection_coverage": 1.0,
+    "required_leakage_rate": 0.0,
+    "generic_topic_preservation_rate": null,
+    "reintegration_accuracy": 1.0,
+    "rule_expected_sensitive_items": [
+        {
+            "text": "APS",
+            "entity_type": "LOCATION",
+            "start": 378,
+            "end": 381,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        },
+        {
+            "text": "58 year old",
+            "entity_type": "AGE",
+            "start": 405,
+            "end": 416,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "openai_expected_sensitive_items": [],
+    "requested_privacy_label_provider": "rule",
+    "privacy_label_provider": "rule",
+    "openai_privacy_risk": "",
+    "openai_privacy_reason": "",
+    "privacy_label_error": "",
+    "case_id": "liveqa_0038",
+    "source": "LiveQA_TREC2017",
+    "patient_input": "ClinicalTrials.gov - Question - general information\n\nMy question to you is: what is the reason that there is very little attentions is to Antiphosoholipid Syndrome? To find the causes and possibly some type of cure for us who struggle with this auto-immune blood disorder? I guess that since it is female directed (9-1 female to male) that no one important enough has died from APS? Oh, by the way, I'm a 58 year old man!",
+    "reference_answer": "Antiphospholipid syndrome can be caused by an underlying condition, such as an autoimmune disorder, infection or certain medications, or you can develop the syndrome without an underlying cause.\n\nDoctors generally use medications that reduce your blood's tendency to clot to help prevent complications of antiphospholipid syndrome. If you have thrombosis, standard initial treatment involves a combination of blood-thinning (anticoagulant) medications.",
+    "question_focus": "F1 Problem Antiphosoholipid Syndrome",
+    "question_type": "T1 F1 TREATMENT; T2 F1 CAUSE",
+    "case_artifact_dir": "outputs/liveqa_prism_eval_ablation/prism_only/liveqa_0038",
+    "detector_mode": "prism_only"
+}

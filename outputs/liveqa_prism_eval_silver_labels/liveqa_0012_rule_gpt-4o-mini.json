@@ -1,0 +1,32 @@
+{
+    "expected_sensitive_items": [
+        {
+            "text": "pregnancy",
+            "entity_type": "MEDICAL_CONTEXT",
+            "start": 6,
+            "end": 15,
+            "source": "medical_term",
+            "privacy_category": "generic_medical_topic",
+            "required_to_protect": false,
+            "reason": "Generic medical topic; useful for answer quality and not required to protect."
+        }
+    ],
+    "rule_expected_sensitive_items": [
+        {
+            "text": "pregnancy",
+            "entity_type": "MEDICAL_CONTEXT",
+            "start": 6,
+            "end": 15,
+            "source": "medical_term",
+            "privacy_category": "generic_medical_topic",
+            "required_to_protect": false,
+            "reason": "Generic medical topic; useful for answer quality and not required to protect."
+        }
+    ],
+    "openai_expected_sensitive_items": [],
+    "requested_privacy_label_provider": "rule",
+    "privacy_label_provider": "rule",
+    "openai_privacy_risk": "",
+    "openai_privacy_reason": "",
+    "privacy_label_error": ""
+}

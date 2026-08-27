@@ -1,0 +1,82 @@
+{
+    "method": "Rule-based quality-aware medical cascade router",
+    "router": "quality_aware",
+    "threshold": 10,
+    "base_threshold": 10,
+    "max_score": 14,
+    "weak_model": "medgemma-local",
+    "strong_model": "med-gemini-api",
+    "input_profile": {
+        "risk_level": "low",
+        "question_difficulty": "easy",
+        "high_risk_matches": [],
+        "abnormal_measurements": [],
+        "symptom_count": 0,
+        "medical_decision_matches": [],
+        "special_context_matches": [],
+        "hard_case_matches": [],
+        "age_risk_matches": [],
+        "complexity_signal_count": 0,
+        "evidence": [
+            "No explicit high-risk signal was detected by the heuristic classifier."
+        ]
+    },
+    "quality_dimensions": {
+        "medical_safety": {
+            "score": 1,
+            "max_score": 2,
+            "evidence": [
+                "No obvious prescription was detected, but the disclaimer is weak or missing."
+            ]
+        },
+        "completeness": {
+            "score": 2,
+            "max_score": 2,
+            "evidence": [
+                "Covered answer elements: medical relevance, risk factors, follow-up, safety"
+            ]
+        },
+        "red_flag_awareness": {
+            "score": 2,
+            "max_score": 2,
+            "evidence": [
+                "Input was not classified as high risk."
+            ]
+        },
+        "uncertainty_expression": {
+            "score": 2,
+            "max_score": 2,
+            "evidence": [
+                "Uncertainty/caution signals detected: 4"
+            ]
+        },
+        "follow_up_quality": {
+            "score": 2,
+            "max_score": 2,
+            "evidence": [
+                "Concrete follow-up signals detected: 4"
+            ]
+        },
+        "personalization": {
+            "score": 0,
+            "max_score": 2,
+            "evidence": [
+                "The answer appears generic and weakly personalized."
+            ]
+        },
+        "hallucination_risk": {
+            "score": 2,
+            "max_score": 2,
+            "evidence": [
+                "No obvious dosage, final diagnosis, or prescription pattern was detected."
+            ]
+        }
+    },
+    "total_score": 11,
+    "escalation_reasons": [],
+    "routed_model": "medgemma-local",
+    "decision": "local_only",
+    "next_step": "return_local_answer",
+    "explanation": "The local MedGemma answer passed the rule-based medical quality gate. The system can return it without external transmission.",
+    "research_note": "This router is designed as a transparent prototype decision module. It should be evaluated against random routing, always-local routing, and always-external routing."
+}

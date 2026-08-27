@@ -1,0 +1,54 @@
+{
+    "method": "PRISM-assisted PHI placeholder mapping with preserved clinical content",
+    "detector_mode": "regex_only",
+    "epsilon_total": 2.0,
+    "alpha": 0.5,
+    "replacement_records": [
+        {
+            "placeholder": "[NAME_1: personal name hidden]",
+            "original_text": "My husband",
+            "entity_type": "NAME",
+            "start": 120,
+            "end": 130,
+            "source": "regex_family_relation",
+            "policy_mode": "redact_phi",
+            "semantic_label": "personal name hidden",
+            "prism_ldp_value": "[MEDICAL_LICENSE]_My husband"
+        },
+        {
+            "placeholder": "[AGE_1: adult age group]",
+            "original_text": "40 years old",
+            "entity_type": "AGE",
+            "start": 264,
+            "end": 276,
+            "source": "regex_quasi_identifier",
+            "policy_mode": "generalize_phi",
+            "semantic_label": "adult age group",
+            "prism_ldp_value": "[NRP]_Australian"
+        },
+        {
+            "placeholder": "[AGE_2: middle-aged adult age group]",
+            "original_text": "50 years old",
+            "entity_type": "AGE",
+            "start": 299,
+            "end": 311,
+            "source": "regex_quasi_identifier",
+            "policy_mode": "generalize_phi",
+            "semantic_label": "middle-aged adult age group",
+            "prism_ldp_value": "[US_PASSPORT]_50 years old"
+        },
+        {
+            "placeholder": "[NAME_2: personal name hidden]",
+            "original_text": "NAME",
+            "entity_type": "NAME",
+            "start": 402,
+            "end": 406,
+            "source": "regex_identifier",
+            "policy_mode": "redact_phi",
+            "semantic_label": "personal name hidden",
+            "prism_ldp_value": "[PHONE_NUMBER]_555-555-5555"
+        }
+    ],
+    "preserved_clinical_entities": [],
+    "privacy_note": "This file contains original sensitive patient entities, PRISM LDP values, and local placeholders. The external prompt redacts identity-bearing PHI while preserving clinical content needed for diagnostic support; this mapping file must remain local and must not be sent to external cloud models."
+}

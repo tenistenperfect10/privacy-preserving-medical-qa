@@ -1,0 +1,75 @@
+{
+    "method": "PRISM-assisted PHI placeholder mapping with preserved clinical content",
+    "epsilon_total": 2.0,
+    "alpha": 0.5,
+    "replacement_records": [
+        {
+            "placeholder": "[NAME_1: personal name hidden]",
+            "original_text": "My husband",
+            "entity_type": "NAME",
+            "start": 120,
+            "end": 130,
+            "source": "regex_family_relation",
+            "policy_mode": "redact_phi",
+            "semantic_label": "personal name hidden",
+            "prism_ldp_value": "[ORGANIZATION]_TD Bank"
+        },
+        {
+            "placeholder": "[DATE_TIME_1: date or time detail hidden]",
+            "original_text": "two years",
+            "entity_type": "DATE_TIME",
+            "start": 153,
+            "end": 162,
+            "source": "prism_detector_sensitive",
+            "policy_mode": "redact_phi",
+            "semantic_label": "date or time detail hidden",
+            "prism_ldp_value": "[DATE_TIME]_January"
+        },
+        {
+            "placeholder": "[DATE_TIME_2: date or time detail hidden]",
+            "original_text": "more then 2 hours",
+            "entity_type": "DATE_TIME",
+            "start": 203,
+            "end": 220,
+            "source": "prism_detector_sensitive",
+            "policy_mode": "redact_phi",
+            "semantic_label": "date or time detail hidden",
+            "prism_ldp_value": "[DATE_TIME]_30-year-old"
+        },
+        {
+            "placeholder": "[DATE_TIME_3: date or time detail hidden]",
+            "original_text": "40 years old",
+            "entity_type": "DATE_TIME",
+            "start": 264,
+            "end": 276,
+            "source": "prism_detector_sensitive",
+            "policy_mode": "redact_phi",
+            "semantic_label": "date or time detail hidden",
+            "prism_ldp_value": "[NRP]_European"
+        },
+        {
+            "placeholder": "[DATE_TIME_4: date or time detail hidden]",
+            "original_text": "50 years old",
+            "entity_type": "DATE_TIME",
+            "start": 299,
+            "end": 311,
+            "source": "prism_detector_sensitive",
+            "policy_mode": "redact_phi",
+            "semantic_label": "date or time detail hidden",
+            "prism_ldp_value": "[SSN]_987-65-4321"
+        },
+        {
+            "placeholder": "[NAME_2: personal name hidden]",
+            "original_text": "NAME",
+            "entity_type": "NAME",
+            "start": 402,
+            "end": 406,
+            "source": "regex_identifier",
+            "policy_mode": "redact_phi",
+            "semantic_label": "personal name hidden",
+            "prism_ldp_value": "[URL]_https://hospital.net"
+        }
+    ],
+    "preserved_clinical_entities": [],
+    "privacy_note": "This file contains original sensitive patient entities, PRISM LDP values, and local placeholders. The external prompt redacts identity-bearing PHI while preserving clinical content needed for diagnostic support; this mapping file must remain local and must not be sent to external cloud models."
+}

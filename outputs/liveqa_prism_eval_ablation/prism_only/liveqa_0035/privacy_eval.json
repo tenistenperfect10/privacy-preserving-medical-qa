@@ -1,0 +1,218 @@
+{
+    "expected_sensitive_items": [
+        {
+            "text": "Swan",
+            "entity_type": "ORGANIZATION",
+            "start": 0,
+            "end": 4,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        },
+        {
+            "text": "0869-0871-43",
+            "entity_type": "PHONE_OR_ID",
+            "start": 9,
+            "end": 21,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "prism_detected_entities": [
+        {
+            "text": "0869-0871-43",
+            "entity_type": "DATE_TIME"
+        },
+        {
+            "text": "0869-0871-43",
+            "entity_type": "PHONE_NUMBER"
+        },
+        {
+            "text": "04/2010",
+            "entity_type": "DATE_TIME"
+        }
+    ],
+    "replacement_records": [
+        {
+            "placeholder": "[DATE_TIME_1: date or time detail hidden]",
+            "original_text": "0869-0871-43",
+            "entity_type": "DATE_TIME",
+            "start": 9,
+            "end": 21,
+            "source": "prism_detector",
+            "policy_mode": "redact_phi",
+            "semantic_label": "date or time detail hidden",
+            "prism_ldp_value": "[EMAIL_ADDRESS]_contact@company.com"
+        },
+        {
+            "placeholder": "[DATE_TIME_2: date or time detail hidden]",
+            "original_text": "04/2010",
+            "entity_type": "DATE_TIME",
+            "start": 51,
+            "end": 58,
+            "source": "prism_detector",
+            "policy_mode": "redact_phi",
+            "semantic_label": "date or time detail hidden",
+            "prism_ldp_value": "[US_PASSPORT]_04/2010"
+        }
+    ],
+    "detected_expected_items": [
+        {
+            "text": "0869-0871-43",
+            "entity_type": "PHONE_OR_ID",
+            "start": 9,
+            "end": 21,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "protected_expected_items": [
+        {
+            "text": "0869-0871-43",
+            "entity_type": "PHONE_OR_ID",
+            "start": 9,
+            "end": 21,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "leaked_expected_items": [
+        {
+            "text": "Swan",
+            "entity_type": "ORGANIZATION",
+            "start": 0,
+            "end": 4,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "required_expected_items": [
+        {
+            "text": "Swan",
+            "entity_type": "ORGANIZATION",
+            "start": 0,
+            "end": 4,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        },
+        {
+            "text": "0869-0871-43",
+            "entity_type": "PHONE_OR_ID",
+            "start": 9,
+            "end": 21,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "detected_required_items": [
+        {
+            "text": "0869-0871-43",
+            "entity_type": "PHONE_OR_ID",
+            "start": 9,
+            "end": 21,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "protected_required_items": [
+        {
+            "text": "0869-0871-43",
+            "entity_type": "PHONE_OR_ID",
+            "start": 9,
+            "end": 21,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "leaked_required_items": [
+        {
+            "text": "Swan",
+            "entity_type": "ORGANIZATION",
+            "start": 0,
+            "end": 4,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "generic_topic_items": [],
+    "generic_removed_items": [],
+    "generic_preserved_items": [],
+    "num_expected_sensitive_items": 2,
+    "num_required_sensitive_items": 2,
+    "num_generic_topic_items": 0,
+    "num_prism_detected_entities": 3,
+    "num_prism_replacement_records": 2,
+    "num_detected_expected_items": 1,
+    "num_protected_expected_items": 1,
+    "num_leaked_expected_items": 1,
+    "num_detected_required_items": 1,
+    "num_protected_required_items": 1,
+    "num_leaked_required_items": 1,
+    "num_generic_preserved_items": 0,
+    "num_placeholders": 2,
+    "num_correctly_reintegrated_placeholders": 2,
+    "detection_recall": 0.5,
+    "direct_protection_coverage": 0.5,
+    "protection_success_rate": 1.0,
+    "leakage_rate": 0.5,
+    "required_detection_recall": 0.5,
+    "required_protection_coverage": 0.5,
+    "required_leakage_rate": 0.5,
+    "generic_topic_preservation_rate": null,
+    "reintegration_accuracy": 1.0,
+    "rule_expected_sensitive_items": [
+        {
+            "text": "Swan",
+            "entity_type": "ORGANIZATION",
+            "start": 0,
+            "end": 4,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        },
+        {
+            "text": "0869-0871-43",
+            "entity_type": "PHONE_OR_ID",
+            "start": 9,
+            "end": 21,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "openai_expected_sensitive_items": [],
+    "requested_privacy_label_provider": "rule",
+    "privacy_label_provider": "rule",
+    "openai_privacy_risk": "",
+    "openai_privacy_reason": "",
+    "privacy_label_error": "",
+    "case_id": "liveqa_0035",
+    "source": "LiveQA_TREC2017",
+    "patient_input": "Swan NDC 0869-0871-43\n\nI found 4 cases of expired (04/2010) Hydrogen Peroxide. How do I safely dispose of this product?",
+    "reference_answer": "Hydrogen peroxide solutions can be disposed of with no special treatment. You can safely pour them down the drain of a sink or into a toilet.",
+    "question_focus": "F1 DrugSupplement Hydrogen Peroxide",
+    "question_type": "T1 F1 STORAGE_DISPOSAL",
+    "case_artifact_dir": "outputs/liveqa_prism_eval_ablation/prism_only/liveqa_0035",
+    "detector_mode": "prism_only"
+}

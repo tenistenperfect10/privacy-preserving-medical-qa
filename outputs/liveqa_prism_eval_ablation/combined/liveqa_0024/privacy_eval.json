@@ -1,0 +1,173 @@
+{
+    "expected_sensitive_items": [
+        {
+            "text": "My son",
+            "entity_type": "NAME",
+            "start": 10,
+            "end": 16,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "prism_detected_entities": [
+        {
+            "text": "the previous night",
+            "entity_type": "DATE_TIME"
+        },
+        {
+            "text": "This morning",
+            "entity_type": "DATE_TIME"
+        }
+    ],
+    "replacement_records": [
+        {
+            "placeholder": "[NAME_1: personal name hidden]",
+            "original_text": "My son",
+            "entity_type": "NAME",
+            "start": 10,
+            "end": 16,
+            "source": "regex_family_relation",
+            "policy_mode": "redact_phi",
+            "semantic_label": "personal name hidden",
+            "prism_ldp_value": "[PERSON]_David"
+        },
+        {
+            "placeholder": "[DATE_TIME_1: date or time detail hidden]",
+            "original_text": "the previous night",
+            "entity_type": "DATE_TIME",
+            "start": 71,
+            "end": 89,
+            "source": "prism_detector_sensitive",
+            "policy_mode": "redact_phi",
+            "semantic_label": "date or time detail hidden",
+            "prism_ldp_value": "[PERSON]_Luna"
+        },
+        {
+            "placeholder": "[DATE_TIME_2: date or time detail hidden]",
+            "original_text": "This morning",
+            "entity_type": "DATE_TIME",
+            "start": 163,
+            "end": 175,
+            "source": "prism_detector_sensitive",
+            "policy_mode": "redact_phi",
+            "semantic_label": "date or time detail hidden",
+            "prism_ldp_value": "[EMAIL_ADDRESS]_support@bank.com"
+        }
+    ],
+    "detected_expected_items": [
+        {
+            "text": "My son",
+            "entity_type": "NAME",
+            "start": 10,
+            "end": 16,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "protected_expected_items": [
+        {
+            "text": "My son",
+            "entity_type": "NAME",
+            "start": 10,
+            "end": 16,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "leaked_expected_items": [],
+    "required_expected_items": [
+        {
+            "text": "My son",
+            "entity_type": "NAME",
+            "start": 10,
+            "end": 16,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "detected_required_items": [
+        {
+            "text": "My son",
+            "entity_type": "NAME",
+            "start": 10,
+            "end": 16,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "protected_required_items": [
+        {
+            "text": "My son",
+            "entity_type": "NAME",
+            "start": 10,
+            "end": 16,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "leaked_required_items": [],
+    "generic_topic_items": [],
+    "generic_removed_items": [],
+    "generic_preserved_items": [],
+    "num_expected_sensitive_items": 1,
+    "num_required_sensitive_items": 1,
+    "num_generic_topic_items": 0,
+    "num_prism_detected_entities": 2,
+    "num_prism_replacement_records": 3,
+    "num_detected_expected_items": 1,
+    "num_protected_expected_items": 1,
+    "num_leaked_expected_items": 0,
+    "num_detected_required_items": 1,
+    "num_protected_required_items": 1,
+    "num_leaked_required_items": 0,
+    "num_generic_preserved_items": 0,
+    "num_placeholders": 3,
+    "num_correctly_reintegrated_placeholders": 3,
+    "detection_recall": 1.0,
+    "direct_protection_coverage": 1.0,
+    "protection_success_rate": 1.0,
+    "leakage_rate": 0.0,
+    "required_detection_recall": 1.0,
+    "required_protection_coverage": 1.0,
+    "required_leakage_rate": 0.0,
+    "generic_topic_preservation_rate": null,
+    "reintegration_accuracy": 1.0,
+    "rule_expected_sensitive_items": [
+        {
+            "text": "My son",
+            "entity_type": "NAME",
+            "start": 10,
+            "end": 16,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "openai_expected_sensitive_items": [],
+    "requested_privacy_label_provider": "rule",
+    "privacy_label_provider": "rule",
+    "openai_privacy_risk": "",
+    "openai_privacy_reason": "",
+    "privacy_label_error": "",
+    "case_id": "liveqa_0024",
+    "source": "LiveQA_TREC2017",
+    "patient_input": "Ear Ache\n\nMy son was treated for otitis media on [DATE]. Pains started the previous night. He is taking amoxicillin and antipyrine-benzocaine 5.5%-1.5% ear drops. This morning he woke up with a bit of blood drainage. Is that normal?",
+    "reference_answer": "With a severe ear infection, pressure may build up and cause the eardrum to rupture. Pus and blood may drain out. This usually relieves pain and pressure, and in most cases the eardrum heals on its own.\n\nMiddle ear infections may cause pain, hearing loss, and spontaneous rupture of the eardrum, resulting in a perforation. In this case,there may be infected or bloody drainage from the ear. Infections can cause a hole in the eardrum as a side effect of otitis media.",
+    "question_focus": "F1 Problem otitis media",
+    "question_type": "T1 F1 K1 COMPLICATION",
+    "case_artifact_dir": "outputs/liveqa_prism_eval_ablation/combined/liveqa_0024",
+    "detector_mode": "combined"
+}

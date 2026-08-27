@@ -1,0 +1,76 @@
+{
+    "method": "PRISM-assisted PHI placeholder mapping with preserved clinical content",
+    "detector_mode": "combined",
+    "epsilon_total": 2.0,
+    "alpha": 0.5,
+    "replacement_records": [
+        {
+            "placeholder": "[NAME_1: personal name hidden]",
+            "original_text": "My husband",
+            "entity_type": "NAME",
+            "start": 12,
+            "end": 22,
+            "source": "regex_family_relation",
+            "policy_mode": "redact_phi",
+            "semantic_label": "personal name hidden",
+            "prism_ldp_value": "[NAME]_My husband"
+        },
+        {
+            "placeholder": "[NAME_2: personal name hidden]",
+            "original_text": "Prednisone",
+            "entity_type": "NAME",
+            "start": 35,
+            "end": 45,
+            "source": "prism_detector_sensitive",
+            "policy_mode": "redact_phi",
+            "semantic_label": "personal name hidden",
+            "prism_ldp_value": "[ORGANIZATION]_Amazon"
+        },
+        {
+            "placeholder": "[DATE_TIME_1: date or time detail hidden]",
+            "original_text": "almost a year",
+            "entity_type": "DATE_TIME",
+            "start": 50,
+            "end": 63,
+            "source": "prism_detector_sensitive",
+            "policy_mode": "redact_phi",
+            "semantic_label": "date or time detail hidden",
+            "prism_ldp_value": "[PHONE_NUMBER]_415-555-7890"
+        },
+        {
+            "placeholder": "[DATE_TIME_2: date or time detail hidden]",
+            "original_text": "a couple weeks ago",
+            "entity_type": "DATE_TIME",
+            "start": 139,
+            "end": 157,
+            "source": "prism_detector_sensitive",
+            "policy_mode": "redact_phi",
+            "semantic_label": "date or time detail hidden",
+            "prism_ldp_value": "[CREDIT_CARD]_5555-5555-5555-4444"
+        },
+        {
+            "placeholder": "[DATE_TIME_3: date or time detail hidden]",
+            "original_text": "a couple days",
+            "entity_type": "DATE_TIME",
+            "start": 233,
+            "end": 246,
+            "source": "prism_detector_sensitive",
+            "policy_mode": "redact_phi",
+            "semantic_label": "date or time detail hidden",
+            "prism_ldp_value": "[DATE_TIME]_30-year-old"
+        },
+        {
+            "placeholder": "[DATE_TIME_4: date or time detail hidden]",
+            "original_text": "a week",
+            "entity_type": "DATE_TIME",
+            "start": 287,
+            "end": 293,
+            "source": "prism_detector_sensitive",
+            "policy_mode": "redact_phi",
+            "semantic_label": "date or time detail hidden",
+            "prism_ldp_value": "[PHONE_NUMBER]_617-555-0123"
+        }
+    ],
+    "preserved_clinical_entities": [],
+    "privacy_note": "This file contains original sensitive patient entities, PRISM LDP values, and local placeholders. The external prompt redacts identity-bearing PHI while preserving clinical content needed for diagnostic support; this mapping file must remain local and must not be sent to external cloud models."
+}

@@ -1,0 +1,132 @@
+{
+    "expected_sensitive_items": [
+        {
+            "text": "doctor that does this",
+            "entity_type": "ORGANIZATION",
+            "start": 97,
+            "end": 118,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        },
+        {
+            "text": "My husband",
+            "entity_type": "NAME",
+            "start": 120,
+            "end": 130,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        },
+        {
+            "text": "stroke",
+            "entity_type": "MEDICAL_CONTEXT",
+            "start": 254,
+            "end": 260,
+            "source": "medical_term",
+            "privacy_category": "patient_specific_medical",
+            "required_to_protect": false,
+            "reason": "Patient-specific clinical term preserved for medical utility."
+        },
+        {
+            "text": "40 years old",
+            "entity_type": "AGE",
+            "start": 264,
+            "end": 276,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        },
+        {
+            "text": "50 years old",
+            "entity_type": "AGE",
+            "start": 299,
+            "end": 311,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        },
+        {
+            "text": "[NAME]",
+            "entity_type": "NAME",
+            "start": 401,
+            "end": 407,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "rule_expected_sensitive_items": [
+        {
+            "text": "doctor that does this",
+            "entity_type": "ORGANIZATION",
+            "start": 97,
+            "end": 118,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        },
+        {
+            "text": "My husband",
+            "entity_type": "NAME",
+            "start": 120,
+            "end": 130,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        },
+        {
+            "text": "stroke",
+            "entity_type": "MEDICAL_CONTEXT",
+            "start": 254,
+            "end": 260,
+            "source": "medical_term",
+            "privacy_category": "patient_specific_medical",
+            "required_to_protect": false,
+            "reason": "Patient-specific clinical term preserved for medical utility."
+        },
+        {
+            "text": "40 years old",
+            "entity_type": "AGE",
+            "start": 264,
+            "end": 276,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        },
+        {
+            "text": "50 years old",
+            "entity_type": "AGE",
+            "start": 299,
+            "end": 311,
+            "source": "regex",
+            "privacy_category": "quasi_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        },
+        {
+            "text": "[NAME]",
+            "entity_type": "NAME",
+            "start": 401,
+            "end": 407,
+            "source": "regex",
+            "privacy_category": "direct_identifier",
+            "required_to_protect": true,
+            "reason": "Rule-based pattern matched a patient-specific or identifying span."
+        }
+    ],
+    "openai_expected_sensitive_items": [],
+    "requested_privacy_label_provider": "rule",
+    "privacy_label_provider": "rule",
+    "openai_privacy_risk": "",
+    "openai_privacy_reason": "",
+    "privacy_label_error": ""
+}
