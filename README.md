@@ -21,26 +21,67 @@ The repository also contains the offline evaluation pipeline and the stored eval
 
 ## Quick Start
 
-### 1. Clone the repository
+The following steps are intended to be sufficient for a new user to set up and run the complete patient-facing system from a clean machine.
+
+### 1. Install Conda
+
+The current orchestrator launches individual stages through `conda run`, so a Conda installation is required.
+
+A lightweight option is Miniconda:
+
+https://docs.conda.io/projects/miniconda/en/latest/
+
+After installation, open a new terminal and verify:
+
+```bash
+conda --version
+```
+
+### 2. Clone this repository
 
 ```bash
 git clone https://github.com/tenistenperfect10/privacy-preserving-medical-qa.git
 cd privacy-preserving-medical-qa
 ```
 
-### 2. Install the project dependencies
+### 3. Create and activate a Python environment
+
+A single Conda environment is sufficient for the complete runtime.
+
+```bash
+conda create -n medicalqa python=3.10 -y
+conda activate medicalqa
+```
+
+Verify the Python version:
+
+```bash
+python --version
+```
+
+The project was tested with Python 3.10.
+
+### 4. Install the project dependencies
+
+Install the Python packages required by the main application:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-The project also requires the external PRISM source code for the privacy stage.
+The PRISM detector used by this project relies on spaCy through Microsoft Presidio. Install the English spaCy model used by the detector:
 
-### 3. Prepare PRISM
+```bash
+python -m spacy download en_core_web_sm
+```
 
-PRISM is an external dependency and is not bundled with this repository.
+The current runtime uses only the PRISM components required for entity detection and two-layer LDP. It does not require the complete PRISM dependency stack or `llama-cpp-python`.
 
-The official PRISM repository is:
+### 5. Prepare PRISM
+
+PRISM is an external source dependency and is not bundled with this repository.
+
+Official repository:
 
 https://github.com/Junfei-Z/PRISM
 
@@ -52,7 +93,7 @@ git clone https://github.com/Junfei-Z/PRISM.git
 cd privacy-preserving-medical-qa
 ```
 
-The recommended directory layout is:
+The recommended layout is:
 
 ```text
 project-parent/
@@ -60,19 +101,46 @@ project-parent/
 └── PRISM/
 ```
 
-With this layout, the runtime resolves the PRISM path automatically.
+With this layout, the runtime can resolve PRISM automatically.
 
-If PRISM is stored elsewhere, specify its location in `.env`:
+If PRISM is stored elsewhere, its path can be specified later through `PRISM_PATH` in `.env`.
 
-```env
-PRISM_PATH=/path/to/PRISM
+The current runtime uses the locally implemented `quality_aware` router and does not require a separate RouteLLM checkout. Some legacy development scripts retain historical RouteLLM-related code only.
+
+### 6. Prepare MedGemma
+
+The local medical model used by the runtime is:
+
+```text
+google/medgemma-4b-it
 ```
 
-PRISM is required for running the privacy-protection stage and for reproducing the privacy evaluation. It is not required when only inspecting the stored evaluation results through the included dashboards.
+The model weights are not included in this repository. They are hosted on Hugging Face:
 
-Some legacy development scripts retain historical RouteLLM-related code. The current runtime uses the locally implemented `quality_aware` router and does not require a separate RouteLLM checkout.
+https://huggingface.co/google/medgemma-4b-it
 
-### 4. Create the local environment file
+Before the first full run:
+
+1. Request or confirm access to `google/medgemma-4b-it` on Hugging Face.
+2. Authenticate the local machine with Hugging Face:
+
+```bash
+hf auth login
+```
+
+If the `hf` command is unavailable, the older command can also be used:
+
+```bash
+huggingface-cli login
+```
+
+The application loads MedGemma through `transformers`. If the model is not already present in the local Hugging Face cache, it is downloaded automatically during the first MedGemma run, provided that the account has access.
+
+Because MedGemma is a local 4B-parameter model, sufficient local memory and compute resources are required for inference.
+
+### 7. Create and configure `.env`
+
+Create the local environment file from the provided template.
 
 Linux/macOS:
 
@@ -86,25 +154,81 @@ Windows PowerShell:
 Copy-Item .env.example .env
 ```
 
-For normal patient-facing runtime, provide your own Gemini API key:
+Open `.env` and configure at least the following values:
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key_here
+
+CONDA_ENV_MEDGEMMA=medicalqa
+CONDA_ENV_ROUTELLM=medicalqa
+CONDA_ENV_PRISM=medicalqa
+CONDA_ENV_GEMINI=medicalqa
 ```
 
-An OpenAI API key is required only when reproducing the OpenAI-based offline evaluation:
+All four environment variables may point to the same Conda environment. The `CONDA_ENV_ROUTELLM` variable name is retained for compatibility with the existing orchestrator configuration; the current runtime does not require RouteLLM.
+
+For the recommended directory layout shown above, the project can resolve PRISM automatically. If necessary, set an explicit path:
+
+Linux/macOS example:
+
+```env
+PRISM_PATH=/path/to/PRISM
+```
+
+Windows example:
+
+```env
+PRISM_PATH=C:\Users\YourName\PRISM
+```
+
+For the normal patient-facing runtime, a Gemini API key is required because externally routed cases use Gemini.
+
+An OpenAI API key is only required when reproducing the OpenAI-based offline evaluation:
 
 ```env
 OPENAI_API_KEY=your_openai_api_key_here
 ```
 
-Most other configuration values already have defaults and normally do not need to be changed.
+The remaining configuration values in `.env.example` may normally be left at their defaults.
 
-### 5. Start the patient-facing system
+### 8. Optional setup checks
+
+Before starting the application, the main runtime dependencies can be checked with:
+
+```bash
+python -c "import dotenv, pandas, sklearn, streamlit, torch, transformers, openai, huggingface_hub; import google.genai; print('Main project imports OK')"
+```
+
+If PRISM is stored next to this repository, its runtime imports can be checked with:
+
+Linux/macOS:
+
+```bash
+python -c "import sys; sys.path.append('../PRISM/Code'); from edge_detection import EdgeEntityDetector; from two_layer_ldp import TwoLayerLDP; print('PRISM imports OK')"
+```
+
+Windows PowerShell:
+
+```powershell
+python -c "import sys; sys.path.append(r'..\PRISM\Code'); from edge_detection import EdgeEntityDetector; from two_layer_ldp import TwoLayerLDP; print('PRISM imports OK')"
+```
+
+A successful setup prints:
+
+```text
+Main project imports OK
+PRISM imports OK
+```
+
+### 9. Start the complete patient-facing system
+
+Start the application from the repository root:
 
 ```bash
 python main.py
 ```
+
+On the first Streamlit launch, an optional email prompt may be shown. It can be left blank by pressing Enter.
 
 Then open:
 
@@ -112,13 +236,29 @@ Then open:
 http://localhost:8501
 ```
 
-Alternatively, the Streamlit frontend can be started directly:
+The complete runtime follows:
+
+```text
+Patient question
+    -> local MedGemma answer
+    -> local quality-aware routing
+    -> local_only
+       OR
+    -> PRISM-inspired privacy protection
+    -> Gemini
+    -> local placeholder reintegration
+    -> final answer
+```
+
+The first MedGemma request may take longer because model files can be downloaded to the Hugging Face cache on first use.
+
+Alternatively, the frontend can be started directly with:
 
 ```bash
 streamlit run frontend.py
 ```
 
-### 6. Open the stored evaluation dashboards
+### 10. Open the stored evaluation dashboards
 
 Router evaluation:
 
@@ -853,17 +993,15 @@ PRISM_PATH=/path/to/PRISM
 
 ## 13. MedGemma Access
 
-The local model used by the project is:
+MedGemma setup is described in the **Quick Start** section above.
+
+The runtime model is:
 
 ```text
 google/medgemma-4b-it
 ```
 
-Users must have the necessary Hugging Face access to download or load this model.
-
-The repository does not include MedGemma model weights.
-
-Users must also provide sufficient local computational resources for running the model.
+The model is not bundled with this repository and requires the appropriate Hugging Face access permissions.
 
 ---
 
